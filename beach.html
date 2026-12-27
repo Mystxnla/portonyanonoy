@@ -1,0 +1,170 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#146aec">
+  <title>Summer Splash! • Noya Dzakwan Rahman</title>
+  <meta name="description" content="Jalan-jalan ke pantai bareng Remielle dan kenali Noya, desainer UI/UX dari Semarang.">
+  <meta property="og:title" content="Summer Splash! — Noya’s UI/UX Portfolio">
+  <meta property="og:description" content="Satu hari di pantai, dari eksperimen desain sampai cerita kampus.">
+  <meta property="og:image" content="/summer-splash.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Summer Splash! Remielle di pantai biru, sampul portofolio Noya.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./beach/summer.css">
+  <link rel="stylesheet" href="./beach/pier.css">
+  <script type="module" src="./beach/main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="shell" viewBox="0 0 64 60">
+   <path d="M18 45Q-3 35 4 21Q6 16 10 16Q11 9 19 10Q22 4 28 5Q32 1 37 5Q44 5 46 10Q54 9 55 17Q62 18 61 26Q62 36 46 45L48 54Q42 58 32 54Q19 58 16 54Z" fill="#ff82b4" stroke="#fff" stroke-width="5"/>
+   <path d="M18 44L32 48L46 44L48 54Q42 58 32 54Q19 58 16 54Z" fill="#ed458f"/>
+   <path d="M10 17L25 43L14 33ZM20 10L28 43L20 23ZM32 5L34 20L32 43L30 20ZM44 10L36 43L44 23ZM54 17L39 43L50 33Z" fill="#fff0bc"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 64 64"><path d="M32 0Q35 29 64 32Q35 35 32 64Q29 35 0 32Q29 29 32 0Z" fill="currentColor"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3V21M4 13L12 21L20 13" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="flower" viewBox="-50 -50 100 100">
+   <path id="petal" d="M0 3Q-35 -34 -9 -40Q22 -52 22 -24Q20 -12 0 3" fill="#ff4b8d" stroke="#fff" stroke-width="2.5"/>
+   <use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+   <circle r="15" fill="#fa3679"/><path d="M0 0Q-9 -9 -24 -9" fill="none" stroke="#ffe151" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#ffe151"><circle cx="-24" cy="-9" r="5"/><circle cx="-18" cy="-15" r="3"/><circle cx="-18" cy="-4" r="3"/></g>
+  </symbol>
+ </defs>
+</svg>
+<header>
+ <a class="brand" href="#awal" aria-label="Noya, kembali ke atas">Noya<svg><use href="#flower"/></svg></a>
+ <nav><a href="#proyek">Proyek</a><a href="#cerita">Cerita</a><a href="#kontak">Kontak</a></nav>
+ <div class="tools">
+  <button id="light" title="Ganti ke senja" aria-label="Ganti ke senja" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
+  <button id="saved" title="Proyek tersimpan" aria-label="Proyek tersimpan"><svg viewBox="0 0 24 24"><path d="M6 3H18V21L12 17L6 21Z"/></svg><small></small></button>
+ <button class="count" aria-label="Petunjuk koleksi kerang"><svg><use href="#shell"/></svg><span>0/3</span></button>
+ </div>
+</header>
+<main>
+ <section class="hero" id="awal">
+  <div id="proyek"></div>
+  <div class="world">
+   <div class="coast"></div>
+   <div class="evening"></div>
+   <div class="glints"></div>
+   <div class="intro">
+   <figure class="portrait">
+    <img fetchpriority="high" src="./beach/remielle-official-4k.jpg" width="3840" height="2160" alt="Potret Remielle dari Zenless Zone Zero">
+    <figcaption>Remielle <a href="https://zenless.hoyoverse.com/en-us/news/165585" target="_blank" rel="noopener" aria-label="Koleksi wallpaper resmi Remielle, HoYoverse">© HoYoverse ↗</a></figcaption>
+    <svg aria-hidden="true"><use href="#flower"/></svg>
+   </figure>
+   <div class="spray" aria-hidden="true"></div>
+   <div class="mast">
+    <div class="edition">NOYA DZAKWAN RAHMAN <b>✦</b> UI/UX</div>
+    <h1><span data-word="Summer">Summer</span><em data-word="Splash!">Splash!</em></h1>
+    <svg class="hibiscus"><use href="#flower"/></svg>
+    <svg class="shine"><use href="#spark"/></svg>
+   </div>
+   <a href="#proyek" class="scroll">Jelajahi karya <svg><use href="#down"/></svg></a>
+   <button class="find" aria-label="Ambil kerang di pantai"></button>
+   <div class="hanger">
+    <div class="cord"></div>
+    <button class="pass" aria-label="Kartu Noya, tarik atau buka profil">
+      <img src="./beach/work/noya.webp" alt="">
+      <strong>Noya</strong><small>UI/UX Designer</small><i></i>
+      <b>Tarik aku!</b>
+    </button>
+   </div>
+   </div>
+   <div class="pier" inert>
+    <h2>Galeri <em>pantai</em></h2>
+    <div class="rail" role="group" aria-label="Proyek Noya"></div>
+    <div class="arrows">
+     <button id="previous" aria-label="Proyek sebelumnya">←</button>
+     <div id="markers"></div>
+     <button id="next" aria-label="Proyek berikutnya">→</button>
+    </div>
+    <a class="dive" href="#lab">Selami STEMY ↓</a>
+   </div>
+  </div>
+ </section>
+ <section id="lab" class="reef">
+  <svg class="wave" viewBox="0 0 1200 115" preserveAspectRatio="none" aria-hidden="true">
+   <path id="swell" d="M0 42 Q80 104 250 52 T510 27 T840 54 T1200 39 V115H0Z"/>
+   <use href="#swell" fill="#8afff1" y="12"/><use href="#swell" fill="#075dc6" y="24"/>
+  </svg>
+  <div class="bubbles" aria-hidden="true"></div>
+  <svg class="shoal" viewBox="0 0 235 90" aria-hidden="true">
+    <g id="fish"><path d="M0 3L14 11Q34 -7 53 13Q35 34 14 16L0 23L4 13Z" fill="currentColor"/><path d="M30 5Q24 14 30 22L35 22Q30 14 35 5Z" fill="#fff"/><circle cx="44" cy="12" r="2.2" fill="#102b68"/></g>
+    <use href="#fish" transform="translate(65 24) scale(1.25)" color="#ff7899"/>
+    <use href="#fish" transform="translate(12 56) scale(.8)"/>
+    <use href="#fish" transform="translate(153 0) scale(.85)"/>
+    <use href="#fish" transform="translate(175 54) scale(.7)" color="#ff7899"/>
+  </svg>
+  <div class="project-copy">
+   <div class="prize">★ &nbsp; Best Accessibility Design · AMLI Nasional</div>
+   <h2>Belajar STEM<br>lewat <em>bermain.</em></h2>
+   <p>Bagaimana caranya agar siswa SMA bisa langsung mencoba eksperimen AR/VR tanpa bingung harus mulai dari mana?</p>
+   <p>Sebagai ketua tim, aku merancang tur pengenalan bersama tim, menyederhanakan tombol, dan menjaga warna tetap konsisten. Kami menguji kemudahan penggunaan dengan <i>System Usability Scale</i>.</p>
+   <button class="certificate">Lihat sertifikat AMLI ↗</button>
+   <button class="find" aria-label="Ambil kerang di bawah air"></button>
+  </div>
+  <div class="experiment">
+   <div class="lab">
+    <div class="status">Lab orbit <span>● &nbsp; Demo</span></div>
+    <svg viewBox="0 0 360 242" class="space" role="img" aria-label="Planet berwarna biru mengitari Matahari">
+     <g fill="#fff" id="dust"></g>
+     <ellipse rx="151" ry="88" cx="180" cy="121" fill="none" stroke="#9ba8ff" stroke-width="1.8" stroke-dasharray="4 6"/>
+     <g transform="translate(180 121)">
+      <circle r="74" fill="#ffa762" opacity=".1"/><circle r="62" fill="#ffd461" opacity=".2"/>
+      <circle r="52" fill="#ff8952"/><circle cx="-3" cy="-5" r="48" fill="#ffde57"/>
+      <path d="M-34 -18Q-28 -33 -11 -35" stroke="#fff6a4" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <g fill="#342b70"><ellipse cx="-16" cy="2" rx="4" ry="7"/><ellipse cx="16" cy="2" rx="4" ry="7"/></g>
+      <path d="M-7 11Q0 20 7 11" stroke="#342b70" stroke-width="3" stroke-linecap="round" fill="none"/>
+     </g>
+     <g id="earth">
+      <circle r="24" fill="#3a8efa" stroke="#bdffff" stroke-width="2"/>
+      <path d="M-21 -10L-14 -8L-12 1L-2 4L-4 13L-11 18L-13 7L-22 0ZM1 -23L14 -17L18 -12L8 -9L6 -2L-4 -7L-7 -15ZM15 7L20 6L18 14L10 20L8 13Z" fill="#8ef3ad"/>
+     </g>
+    </svg>
+    <label for="orbit">Geser posisi Bumi <output for="orbit">35°</output></label>
+    <input type="range" id="orbit" min="0" max="360" value="35">
+   </div>
+   <small>Ilustrasi interaktif untuk portofolio, terinspirasi dari proyek AMLI.</small>
+  </div>
+ </section>
+ <section class="album" id="cerita">
+  <svg class="wave" viewBox="0 0 1200 115" preserveAspectRatio="none" aria-hidden="true"><use href="#swell"/></svg>
+  <h2>Jejak <em>perjalanan</em></h2>
+  <p>Aku Noya, mahasiswa Sistem Informasi di UNNES. Balik fotonya untuk membaca ceritaku.</p>
+  <div class="photos">
+   <button aria-pressed="false"><span class="front"><i></i>IT Club <b>↻</b></span><span class="rear"><strong>2021 — 2024</strong>Di IT Club SMAN 48 Jakarta, aku mulai belajar dasar pemrograman dan desain grafis. Di sini aku mengenal dua sisi sebuah antarmuka, tampilan dan cara kerjanya.</span></button>
+   <button aria-pressed="false"><span class="front"><i></i>HIMA ILKOM <b>↻</b></span><span class="rear"><strong>2025</strong>Aku mulai kuliah di UNNES, Semarang. Saat magang di HIMA ILKOM UNNES, aku ikut mengatur program kerja bersama teman-teman lintas divisi.</span></button>
+   <button aria-pressed="false"><span class="front"><i></i>Di balik acara <b>↻</b></span><span class="rear"><strong>2025 — 2026</strong>Dari TECHNOFEST dan Computer Science Show hingga INTERFACE, aku ikut menyiapkan acara dan membantu tim saat pelaksanaan.</span></button>
+  </div>
+  <button class="find" aria-label="Ambil kerang di album"></button>
+ </section>
+ <section class="dusk" id="kontak">
+  <div class="sunset"></div>
+  <div class="bye">
+    <h2>Sebelum<br><em>senja…</em></h2>
+    <p>Ada proyek yang ingin kamu ceritakan?</p>
+    <a class="mail" href="mailto:noyadzakwan@gmail.com">noyadzakwan@gmail.com ↗</a>
+    <a class="cv" href="./CV.pdf" target="_blank" rel="noopener">Lihat CV (PDF) ↗</a>
+    <div class="socials"><a href="https://github.com/Mystxnla">GitHub</a> · <a href="https://www.linkedin.com/in/noya-dzakwan-r-236052328/">LinkedIn</a> · <a href="https://instagram.com/noyarhm/">Instagram</a></div>
+  </div>
+  <a class="up" href="#awal" aria-label="Kembali ke atas"><svg><use href="#down"/></svg></a>
+ </section>
+</main>
+<div class="message" role="status" hidden></div>
+<dialog aria-labelledby="huntTitle">
+ <button id="close" aria-label="Tutup">×</button>
+ <svg><use href="#shell"/></svg><h2 id="huntTitle">Berburu kerang</h2>
+ <p id="hint"></p>
+ <a id="gift" href="/summer-splash.jpg" download="Noya-Summer-Splash.jpg" hidden>Simpan kartu pos ↓</a>
+</dialog>
+<dialog id="detail" aria-labelledby="detailTitle" data-lenis-prevent>
+ <button class="dismiss" aria-label="Tutup">×</button>
+ <div id="inside"></div>
+</dialog>
+</body>
+</html>

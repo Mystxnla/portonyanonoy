@@ -1,0 +1,79 @@
+/* The distant window, original artwork and foreground fabrics are independent
+   so the camera can move between planes without deforming the portrait. */
+.study{background:var(--midnight);padding-inline:8vw}
+.study :is(.salon-window,.window-reflections,.salon-mist,.floating-irises,.outro-shadow,.loose-end){
+ position:absolute;inset:0;pointer-events:none
+}
+.salon-window{background:#24172e url('/salon/iris-city.webp') center 27%/cover;scale:1.035}
+.window-reflections i{position:absolute;width:2.5px;aspect-ratio:1;border-radius:50%;background:#fdf3fc;box-shadow:0 0 7px #f5cff6;opacity:.64}
+.window-reflections i:nth-child(5n){width:clamp(11px,1.35vw,35px);opacity:.32;filter:blur(5px);background:#f7d1f3}
+.room-scene{
+ position:absolute;pointer-events:none;top:0;left:73%;translate:-73% 0;
+ width:max(107vw,181svh);aspect-ratio:1672/941;transform-origin:76% 28%
+}
+.edge-light,.evelyn-plane,.room-image,.moonbeam,.pane-shadow,.filament{
+ position:absolute;inset:0;width:100%;height:100%
+}
+.edge-light{filter:drop-shadow(-1px -1px 1px #f5d4ffbd) drop-shadow(-6px -2px 11px #bf99f845)}
+.evelyn-plane{clip-path:url(#evelyn-outline);isolation:isolate}
+.room-image{filter:url(#midnight-palette) saturate(.91)}
+.evelyn-plane::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(119deg,#baa7ff66 23%,transparent 58%,#6c153127 100%);
+ mix-blend-mode:soft-light
+}
+.pane-shadow{width:160%;left:-30%;background:linear-gradient(128deg,transparent 15%,#351d38b0 31%,#27132d40 31.2% 45%,#28133391 45.4% 49%,#27132d23 49.25% 58%,#331b4499 58.4% 60%,transparent 60.3% 66%,#49204d77 66.4%);mix-blend-mode:multiply;opacity:.45;filter:blur(2px)}
+.moonbeam{background:linear-gradient(125deg,transparent 58%,#ebe4ff26 62%,#ebe4ff55 70%,transparent 70.3% 71%,#d2b5ff46 71.3%,transparent 76%);mix-blend-mode:screen;opacity:.61;filter:blur(2px)}
+.filament{overflow:visible;filter:drop-shadow(0 0 5px #ed789482)}
+.needle,.strand{opacity:0}
+.moving .needle,.moving .strand{opacity:1}
+.salon-mist{background:linear-gradient(90deg,#150e24ed,#1c1027d8 25%,#200f261a 46%,transparent 62%),linear-gradient(#15102070,transparent 16% 72%,#200f25a6)}
+.floating-irises span{position:absolute;display:block;width:clamp(35px,5.4vw,100px);color:#b788c8;opacity:.6;filter:blur(3px)}
+.floating-irises span:nth-child(even){color:#a25c93;filter:blur(5px)}
+.floating-irises span:nth-child(3n){filter:blur(1px)}
+.floating-irises svg{display:block;width:100%}
+.velvet{
+ position:absolute;top:0;bottom:0;width:50.2%;pointer-events:none;
+ background:#1a0719 url('/salon/iris-velvet.webp') right center/100% 100% no-repeat;
+ box-shadow:0 0 6vw 1.8vw #1106149c;z-index:3
+}
+.velvet.left{left:0}
+body:not(.moving) .velvet.left{transform:translateX(-91%)}
+.velvet.right{right:0}
+body:not(.moving) .velvet.right{transform:translateX(94%)}
+.velvet.right::before{content:'';position:absolute;inset:0;background:inherit;scale:-1 1}
+.night-note{z-index:2}
+#hours .night-note h2{font-size:min(8.4vw,14svh);color:var(--ivory)}
+#hours .night-note p{max-width:29ch;color:#efe4f0}
+#hours .night-note :is(a,small){color:#e1c2d7}
+#hours .night-note a:hover{color:white}
+.study .outro-shadow{z-index:1;opacity:0;background:linear-gradient(#241331,#181023)}
+.loose-end{width:100%;height:100%;z-index:4;opacity:0;filter:drop-shadow(0 0 7px #f05594aa)}
+.encore .coin-string{position:absolute;top:0;left:50%;translate:-50%;height:50%;width:3px;background:linear-gradient(90deg,#6d1238,#ff9aaf,#6d1238);transform-origin:50% 0;box-shadow:0 0 10px #ee75945c}
+@media(prefers-reduced-motion:no-preference){
+ .study.in-view .window-reflections i{animation:glimmer 6s ease-in-out infinite alternate}
+ .study.in-view .floating-irises svg{animation:iris-breeze 5s ease-in-out infinite alternate}
+ .study.in-view .floating-irises span:nth-child(even) svg{animation-delay:-4s}
+ @keyframes iris-breeze{to{transform:translate(25%,33%) rotate(28deg)}}
+ @keyframes glimmer{to{opacity:.15;transform:translate(8px,-3svh)}}
+}
+@media(max-aspect-ratio:1/1){
+ .study{padding:0 9vw 6svh}
+ .room-scene{width:max(111svh,132vw);left:85%;translate:-85% 0;mask-image:linear-gradient(#000 76%,transparent)}
+ .salon-window{height:73%;background-position:61% center}
+ .salon-mist{background:linear-gradient(#15091f40,transparent 24%,#18102022 47%,#211124 65%,#191021 90%)}
+ .velvet{background-size:cover}
+ .floating-irises span:nth-child(3n){display:none}
+ #hours .night-note h2{font-size:min(13vw,8svh)}
+ #hours .night-note p{max-width:39ch}
+ .floating-irises span:nth-child(4){top:52%!important}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #hours .night-note h2{font-size:11.2svh}
+ #hours .night-note p{max-width:35ch}
+ .study{padding-block:12svh 4svh}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .study{padding-bottom:4svh}
+ #hours .night-note h2{font-size:7svh}
+}

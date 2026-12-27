@@ -1,0 +1,77 @@
+#work{position:relative;isolation:isolate;background:#1d1026;color:var(--ivory)}
+.moving #work{background:#1e1025}
+.overture{overflow:clip}
+.workroom{position:relative;isolation:isolate;height:100svh;overflow:hidden;background:#181129}
+.room-caption{position:absolute;top:14%;left:6.5%;color:var(--ivory);text-shadow:0 3px 18px #16082177}
+.chapter-rule{display:flex;align-items:center;gap:10px;max-width:9em;color:var(--champagne);margin-bottom:1.3em}
+.chapter-rule::after{content:"";width:100%;height:1px;background:linear-gradient(90deg,var(--champagne),transparent)}
+.chapter-title{font:italic min(9vw,15svh)/.87 Georgia;letter-spacing:-.06em}
+.room-caption{z-index:1}
+.room-caption a,.room-caption button{display:inline-block;margin-top:1.65em;min-height:40px;font:500 clamp(13px,1.08vw,20px)/40px "Space Grotesk Variable",sans-serif;letter-spacing:.035em;vertical-align:middle;text-underline-offset:.5em}
+.room-caption button{cursor:pointer;color:#d6bbdf;margin-left:1.8em}
+.room-caption :is(a,button):hover{color:white;text-shadow:0 0 12px #e79954}
+.hours-contact{color:#e3c4da;font-size:.92em}
+.hours-contact:hover{color:white}
+.book-camera{position:absolute;inset:0;pointer-events:none}
+.book-camera canvas{width:100%;height:100%;display:block}
+.moving .threshold{z-index:3}
+.threshold,.back-cover,.desk{display:none}
+.moving .threshold{position:absolute;inset:0;display:flex;pointer-events:none}
+.wing{position:relative;width:50.1%;margin-right:-.1%;color:var(--champagne);overflow:hidden;box-shadow:4px 0 30px #0e0217ab;background:radial-gradient(ellipse at 104% 52%,#5c3149,transparent 64%),linear-gradient(90deg,#1e1025,#321932)}
+.wing:nth-child(2) svg{scale:-1 1} .wing:nth-child(2){background:radial-gradient(ellipse at -4% 52%,#5c3149,transparent 64%),linear-gradient(270deg,#1e1025,#321932)}
+.wing svg{width:100%;height:100%;opacity:.85}
+.clasp{position:absolute;top:50%;left:50%;translate:-50% -50%;width:clamp(90px,12vw,214px);aspect-ratio:1;border:4px double #e4cbbb;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 6px #471f34,0 0 0 7px #c29558,0 0 50px #ffa85170;background:radial-gradient(circle at 35% 22%,#f7f1e8,#c9aa99 66%,#916036)}
+.clasp img{width:51%}
+.desk,.desk-stage{background:#351329 url('/salon/evelyn-desktop.webp') center / cover;padding:6svh 0}
+.moving .desk{background:#351329;padding:0;pointer-events:none}
+.desk-decor{filter:url(#lilac-nocturne);position:absolute;inset:0;background:linear-gradient(#290f2633,#2f0d2733),url('/salon/evelyn-desktop.webp') center / 100% 100%}
+.moving .desk-stage{background:none;padding:0}
+.cover,.back-cover{align-items:center;width:50%;margin:auto;text-align:center;color:#f1e2d6;aspect-ratio:4/5;container-type:inline-size;border-radius:5px 14px 14px 5px;
+ background:#361729 url('/salon/iris-binding.webp') center / 100% 100%;border:1px solid #754430;
+ box-shadow:0 3px #29162a,0 4px #eca66a,0 5px #f3e6db,0 7px #a97443,0 9px #efc793,0 12px #2b1226,6px 26px 40px #170916c9}
+.cover{padding-left:1.3%}
+#work .cover h2{font:italic 15cqw/.89 Georgia;letter-spacing:-.055em;margin:3cqw 0 4cqw;text-shadow:1px 2px 0 #7e4924}
+.cover span{font-size:2.55cqw;letter-spacing:.15em;text-transform:uppercase}
+.moving .back-cover{display:grid;place-items:center;left:0;transform-origin:right center;border-radius:14px 4px 4px 14px}
+.back-cover::before{content:"";position:absolute;inset:0;background:inherit;scale:-1 1;border-radius:inherit}
+.back-cover::after{content:"";width:23%;aspect-ratio:1;position:relative;mask:url('./n.svg') center / contain no-repeat;background:linear-gradient(140deg,#fff5b9,#ce8440)}
+.bookmark{position:absolute;top:-1.2%;left:10%;height:12%;width:6.5%;min-width:22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);background:linear-gradient(90deg,#460e25,#a22e3e 14%,#742338 78%,#3c0d20);display:grid;place-items:center;padding-bottom:2%;color:#ffe19b;font:clamp(12px,1.4vw,27px) Georgia}
+.bookmark::after{content:"";position:absolute;inset:0 9%;border-inline:1px solid #f1c77077}
+.flourish,.folio{position:absolute;left:50%;translate:-50%;pointer-events:none}
+.flourish{top:8%;width:47%;height:10%;background:url('./ornament.svg') center / contain no-repeat}
+.folio{bottom:7%;font:italic clamp(13px,1.1vw,20px) Georgia;color:#955c3d}
+.project-preview img{outline:1px solid #b9884c;outline-offset:5px;box-shadow:0 7px 18px #5c3c2a35}
+.copy::after,.print::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(90deg,transparent 94%,#93603a32 98%,#61342766 100%);border-radius:inherit}
+.print::after{scale:-1 1}
+.moving .process-arrival{margin-top:-100svh;position:relative;z-index:1;pointer-events:none}
+.moving .process-stage{pointer-events:auto;overflow:clip}
+@media(max-aspect-ratio:1/1){
+ .room-caption{top:max(10svh,55px);left:7%;bottom:auto}
+ .chapter-title{font-size:min(14vw,8.3svh)}
+ .chapter-rule{margin-bottom:.75em}
+ .room-caption a,.room-caption button{margin-top:.75em}
+ .cover{width:100%}
+ .moving .album .back-cover{display:grid}
+ .desk-decor{background-size:cover;background-position:95% center}
+ .album article{position:relative}
+ .copy::after,.print::after,.flourish,.folio{display:none}
+ .bookmark{left:auto;right:7%;height:8%;width:7%;top:-1%;z-index:2;padding-bottom:1%}
+ .project-preview img{outline-offset:3px}
+ .moving .album article{padding-top:6svh}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.4/1){
+ .room-caption{top:10%;left:5%}
+ .chapter-title{font-size:9vw}
+}
+@media(max-height:660px) and (orientation:landscape),(min-aspect-ratio:2/1){
+ .flourish{height:7%;top:5%}
+ .bookmark{height:9%;padding-bottom:1%}
+ .folio{bottom:4%}
+ .room-caption{top:10%}
+ .chapter-rule{margin-bottom:.5em}
+ .room-caption a,.room-caption button{margin-top:.75em}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .flourish,.folio,.bookmark{display:none}
+}
+
