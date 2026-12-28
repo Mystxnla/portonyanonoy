@@ -78,3 +78,16 @@
  .copy .links,.project-preview span{font-size:max(14px,1.05vw)}
  .copy small{font-size:max(12px,.94vw)}
 }
+
+.page-cue{display:none}
+.moving .reading .page-cue:not([hidden]){display:block;position:absolute;bottom:1.1svh;left:50%;translate:-50% 0;width:max-content;z-index:6;font-size:clamp(12px,1vw,16px);color:#fff5e3;background:#28152edf;border-radius:2em;padding:.34em 1.1em;letter-spacing:.035em;pointer-events:none}
+.album .copy .links{gap:.3em 1em;flex-wrap:wrap;align-items:center}
+.copy .links a{display:inline-flex;align-items:center;min-height:36px;text-underline-offset:.28em}
+.album .copy .links a:first-child{font-weight:700;color:#562655;text-decoration-thickness:2px}
+@media(min-width:900px){
+ .album .copy .links{font-size:clamp(15px,1.18vw,20px);margin-top:2svh}
+}
+@media(max-height:650px){
+ .moving .reading .page-cue:not([hidden]){bottom:0;padding-block:.1em}
+ .copy .links a{min-height:29px}
+}

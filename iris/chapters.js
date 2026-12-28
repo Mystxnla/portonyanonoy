@@ -41,6 +41,22 @@ function observeSculpture(el){
 
 export function prepareChapters(src){
   drawSky()
+  const frame=one('.sakura')
+  frame.journeyTime=0
+  for(let i=0;i<9;i++){
+    const petal=document.createElement('i')
+    petal.style.cssText='right:'+(i*17%83)+'%;animation-delay:-'+(i*2.7)+'s;animation-duration:'+(9+i%5)+'s'
+    frame.append(petal)
+  }
+  const observer=new IntersectionObserver(async entries=>{
+    if(!entries[0].isIntersecting)return
+    observer.disconnect()
+    try{
+      const {sakura}=await import('./sakura.js')
+      sakura(frame)
+    }catch(error){console.warn('Journey uses the still sky',error)}
+  },{rootMargin:'35% 0px'})
+  observer.observe(frame)
   prepareInterlude()
   all('.proof').forEach(img=>img.src=src('dimas-ti-amli-2026'))
   one('.finished').src=src('stemy')
@@ -79,6 +95,8 @@ function captions(tl,selector,offset){
 }
 function memories(){
   const route=sequence('#journey')
+  const tree=one('.sakura')
+  route.to(tree,{journeyTime:1,duration:3.5,ease:'none',onUpdate:()=>tree.redraw?.()},0)
   captions(route,'.memories li',0)
   route.to('.hills',{scale:1.16,xPercent:-5,duration:3.5,ease:'none'},0)
     .to('.sky-track .starfield',{xPercent:-18,duration:3.5,ease:'none'},0)
@@ -109,20 +127,33 @@ function memories(){
     .to('.hall .starfield',{yPercent:-15,duration:1},0)
 }
 function process(){
-  const tl=sequence('#process')
-    .to('.frontispiece',{autoAlpha:0,yPercent:-12,duration:.49},.08)
-    .from('.drafting',{autoAlpha:0,yPercent:10,duration:.44},.44)
-  captions(tl,'.steps li',1)
-  tl.fromTo('.pencil path',{strokeDasharray:2300,strokeDashoffset:2300},{strokeDashoffset:0,duration:.46,stagger:.043},.43)
-    .from('.pencil-labels',{opacity:0,duration:.28},.82)
-    .to('.pencil',{opacity:0,duration:.34},1.4)
-    .from('.draft',{opacity:0,scale:.88,rotation:-1.5,duration:.45},1.55)
-    .from('.pigments',{yPercent:110,duration:.29},2.78)
-    .to('.pigments',{yPercent:110,duration:.25},3.4)
-    .fromTo('.finished',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.64},2.34)
-    .fromTo('.snippet',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.55},3.44)
-    .to('.snippet',{clipPath:'inset(100% 0 0 0)',duration:.56},4.42)
-    .to('.drawing',{scale:1.07,duration:.61},4.44)
+  // Scroll selects a complete spread. Only the short settling motion uses time.
+  const section=one('#process')
+  const intro=one('.frontispiece'), body=one('.drafting')
+  const steps=all('.steps li')
+  const visuals=['.pencil','.draft','.finished','.snippet','.finished']
+  const layers=all('.drawing .layers > *')
+  let current
+  function select({progress}){
+    const index=Math.min(4,Math.floor(progress*5.5+.4)-1)
+    if(current===index)return
+    current=index
+    intro.toggleAttribute('data-inactive',index>=0)
+    body.toggleAttribute('data-inactive',index<0)
+    steps.forEach((step,i)=>step.toggleAttribute('data-inactive',i!==index))
+    layers.forEach(layer=>{
+      const visible=index>=0 && (layer.matches(visuals[index]) || index===2 && layer.matches('.pigments'))
+      layer.toggleAttribute('data-inactive',!visible)
+    })
+    section.dataset.step=String(index)
+  }
+  const trigger=ScrollTrigger.create({trigger:section,start:'top top',end:'bottom bottom',
+    onUpdate:select,onRefresh:select})
+  select(trigger)
+  gsap.context().add(()=>()=>{
+    delete section.dataset.step
+    for(const el of [intro,body,...steps,...layers])el.removeAttribute('data-inactive')
+  })
 }
 export function chapterMotion(){
   memories()

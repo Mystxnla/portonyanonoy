@@ -1,9 +1,9 @@
 const projects=[
   ['STEMY','stemy','EdTech','Aku memimpin tim desain aplikasi belajar STEM untuk siswa SMA. Aku ikut menyederhanakan tombol dan membuat tur pengenalan. Tim kami meraih Best Accessibility Design di DIMAS-TI AMLI 2026.','React · TypeScript · Tailwind','STEMY','https://stemy-web.vercel.app/'],
   ['Lumina','lumina','EdTech','Persiapan UTBK-SNBT lewat peta tujuh subtes. Siswa bisa mengikuti simulasi CBT, mempelajari kesalahan, dan menentukan materi yang perlu dilatih lagi.','React · TypeScript · Prisma','Lumina-Full-Web'],
-  ['Atur.in','aturin','Produktivitas','Ruang kerja untuk panitia dan organisasi mahasiswa. Tim bisa menyusun pembagian tugas serta alur koordinasi di Notion dan Trello.','JavaScript · API · Monorepo','Web-Atur.in','https://atur-in-five.vercel.app'],
+  ['Atur.in','aturin','Produktivitas','Aku memisahkan mode demo dari login agar panitia bisa mencoba Atur.in tanpa membuat akun. Aku membagi ruang kerja menjadi tiga tingkat agar tugas pribadi, divisi, dan organisasi mudah dibedakan.','JavaScript · API · Monorepo','Web-Atur.in','https://atur-in-five.vercel.app'],
   ['TemanKampus','temankampus','Produktivitas','Satu ruang untuk mencatat tenggat tugas, memantau suasana hati, dan mengatur waktu fokus dengan timer Pomodoro.','React · Vite · Tailwind','web-temankampus'],
-  ['GoldTech','goldtech','FinTech','Pencatat tabungan emas yang mengubah riwayat pembelian menjadi grafik dan laporan PDF. Panduannya membantu pemula merencanakan pembelian rutin.','React · Recharts · jsPDF','NabungEmas']
+  ['GoldTech','goldtech','FinTech','Aku mengolah riwayat pembelian emas menjadi grafik dengan Recharts. Pengguna bisa melihat perkembangan tabungan tanpa menjumlahkan transaksi satu per satu dan menyimpan laporan dalam PDF.','React · Recharts · jsPDF','NabungEmas']
 ];
 const previews=import.meta.glob('../beach/work/*.webp',{eager:true,query:'?url',import:'default'});
 const src=id=>previews['../beach/work/'+id+'.webp'];

@@ -236,3 +236,16 @@ body:not(.moving) .hero-actions{display:flex}
  footer .contact-art{left:12%;width:88%;mask-image:linear-gradient(90deg,transparent 3%,#0003 32%,#000 71%)}
 }
 #contact:not(.nearby) .contact-coin>div::before{background-image:none}
+
+@media(min-aspect-ratio:6/5){
+ .garden{right:2.4vw;bottom:2.5svh;width:min(43vw,69svh);height:auto;aspect-ratio:1122/1402;mask-image:linear-gradient(90deg,transparent,#000 11% 90%,transparent),linear-gradient(#000 84%,transparent);mask-composite:intersect}
+ .hero-actions{top:102%;display:flex;gap:1.3em;background:none;left:1.2vw;font-size:clamp(14px,1.1vw,18px)}
+ .hero-actions .skip-intro{border-left:1px solid #bca6aa;padding-left:1.4em}
+ .title{top:18%;width:min(58vw,111svh)}
+ .hero-actions .down b{display:none}
+}
+@media(min-aspect-ratio:6/5) and (max-height:500px){
+ .hero-actions{top:96%;font-size:12px;gap:.7em}
+ .title{top:21%;width:min(54vw,98svh)}
+}
+.garden picture{display:contents}

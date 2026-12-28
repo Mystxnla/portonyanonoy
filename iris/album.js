@@ -37,6 +37,7 @@ export function workSequence(){
   const run=closing+1.86
   work.style.setProperty('--run',(run+1)*100+'svh')
   const cursor={page:-1}
+  const cue=frame.querySelector('.page-cue')
   let target=-1,flip
 
   function face(node,show,level,angle=0){
@@ -82,6 +83,8 @@ export function workSequence(){
     flip?.kill()
     const backwards=index<target
     target=index
+    cue.hidden=index<0 || index>=pages.length
+    cue.textContent=index===last?'Gulir ke proses desain ↓':'Gulir untuk membalik halaman ↓'
     pages.forEach(({el},i)=>{el.inert=i!==index})
     if(immediate){
       cursor.page=index
@@ -234,11 +237,27 @@ export function workSequence(){
     if(index>=0)window.scrollTo(0,projectPosition(pages[index].el))
   }
   window.addEventListener('hashchange',followHash)
-  const initial=requestAnimationFrame(followHash)
+  // Let native fragment scrolling and the font-dependent mobile layout settle first.
+  const initialHash=location.hash
+  const initial=new AbortController()
+  const cancelInitial=()=>initial.abort()
+  function alignInitial(){
+    document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+      if(!initial.signal.aborted && location.hash===initialHash)followHash()
+      cancelInitial()
+    }))
+  }
+  if(pages.some(({el})=>'#'+el.id===initialHash)){
+    for(const name of ['wheel','touchstart','pointerdown','keydown']){
+      window.addEventListener(name,cancelInitial,{passive:true,signal:initial.signal})
+    }
+    if(document.readyState==='complete')alignInitial()
+    else window.addEventListener('load',alignInitial,{once:true,signal:initial.signal})
+  }
   gsap.context().add(()=>()=>{
     room.removeEventListener('focusin',finishEntrance)
     work.removeEventListener('anchor-arrival',arrive)
-    cancelAnimationFrame(initial)
+    cancelInitial()
     window.removeEventListener('hashchange',followHash)
     portrait.removeEventListener('change',layout)
     flip?.kill()

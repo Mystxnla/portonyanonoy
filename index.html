@@ -82,7 +82,9 @@
 <main id="main" tabindex="-1">
 <div class="journey" id="top">
 <section class="hero">
-<div class="garden"><img fetchpriority="high" width="1122" height="1402" src="./iris/flower-720.webp" srcset="./iris/flower-400.webp 400w, ./iris/flower-720.webp 720w, ./iris/flower-1122.webp 1122w" sizes="(max-width: 760px) min(94vw, 50svh), 47vw" alt=""><i></i></div>
+<div class="garden"><picture>
+ <source type="image/avif" srcset="./iris/flower-400.avif 400w, ./iris/flower-720.avif 720w, ./iris/flower-1122.avif 1122w" sizes="(max-aspect-ratio: 6/5) min(94vw, 50svh), min(43vw, 69svh)">
+ <img fetchpriority="high" width="1122" height="1402" src="./iris/flower-720.webp" srcset="./iris/flower-400.webp 400w, ./iris/flower-720.webp 720w, ./iris/flower-1122.webp 1122w" sizes="(max-aspect-ratio: 6/5) min(94vw, 50svh), min(43vw, 69svh)" alt=""></picture><i></i></div>
 <div class="title">
 <span>Creative Portfolio</span>
 <h1 aria-label="Noya">
@@ -121,6 +123,7 @@
 <section id="journey" class="night" aria-labelledby="journey-title">
  <div class="sky-track scene">
   <div class="hills"></div>
+  <div class="sakura" aria-hidden="true"></div>
   <div class="starfield" aria-hidden="true"></div>
   <h2 class="rubric" id="journey-title">The Journey</h2>
   <div class="constellation" aria-hidden="true"></div>
@@ -169,6 +172,7 @@
   </div>
   <div class="desk" aria-hidden="true"><div class="desk-decor"></div></div>
   <div class="book-camera" aria-hidden="true"></div>
+  <div class="page-cue" aria-hidden="true"></div>
   <div class="desk-stage">
    <div class="album">
     <div class="cover">
