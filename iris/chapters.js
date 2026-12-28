@@ -6,7 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 const one = q => document.querySelector(q)
 const all = q => [...document.querySelectorAll(q)]
 function drawSky(){
-  const marks=[0,1,2,3].map(i=>'<circle cx="'+(i*60)+'" r="3"/>').join('')
+  const moments=all('.memories li')
+  const marks=moments.map((_,i)=>'<circle cx="'+(i*180/(moments.length-1))+'" r="3"/>').join('')
   one('.constellation').innerHTML='<svg viewBox="-12 -12 204 24" fill="none" stroke="currentColor">'+
     '<path d="M0 0H180" opacity=".48"/>'+marks+
     '<path class="comet" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9" fill="currentColor"/></svg>'
@@ -97,16 +98,17 @@ function captions(tl,selector,offset){
 function memories(){
   const route=sequence('#journey')
   const tree=one('.sakura')
-  route.to(tree,{journeyTime:1,duration:3.5,ease:'none',onUpdate:()=>tree.redraw?.()},0)
   const moments=all('.memories li')
+  const duration=moments.length-.5
+  route.to(tree,{journeyTime:1,duration,ease:'none',onUpdate:()=>tree.redraw?.()},0)
   gsap.set(moments.slice(1),{autoAlpha:0})
-  route.to('.sky-track h2',{autoAlpha:0,duration:.28},2.12)
+  route.to('.sky-track h2',{autoAlpha:0,duration:.28},duration-1.38)
   moments.forEach((el,i)=>{
     if(i)route.set(el,{autoAlpha:1},i-.25)
     if(i<moments.length-1)route.set(el,{autoAlpha:0},i+.75)
   })
 
-  for(let i=1;i<4;i++)route.to('.comet',{x:60*i,duration:.5},i-.5)
+  for(let i=1;i<moments.length;i++)route.to('.comet',{x:180*i/(moments.length-1),duration:.5},i-.5)
   const hall=one('.hall')
   let aspect
   function project(){
