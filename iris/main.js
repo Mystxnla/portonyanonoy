@@ -59,12 +59,57 @@ function openPreview(title,id,url){
    setCase(isSimawa)
    if(!isSimawa){
      screenshot.src=src(id)
-     screenshot.alt=id==='dimas-ti-amli-2026'?'Sertifikat '+title:'Tampilan web '+title
+     screenshot.alt='Tampilan web '+title
    }
    dialog.showModal()
    setZoom(false)
  }
-document.querySelector('.certificate').onclick=()=>openPreview('Best Accessibility Design · STEMY','dimas-ti-amli-2026')
+const certificates=[
+ ['dimas-ti-amli-2026','DIMAS-TI AMLI 2026','Best Accessibility Design ? STEMY'],
+ ['cert-cisco','Cisco Networking Academy','Industrial Networking Essentials ? UNNES, 2026'],
+ ['cert-iconlab','ICONLAB 2026','Peserta workshop AI Engineering and Technopreneur 5.0'],
+ ['cert-interface','Interface 2026','Panitia ? HIMA ILKOM UNNES'],
+ ['cert-pkmmpd','PKMMPD 2025','Peserta ? System Ready: Run as One'],
+ ['cert-css-28','CSS 2025 ? 008.28','Panitia ? Computer Science Sport & Art Competition'],
+ ['cert-css-16','CSS 2025 ? 008.16','Panitia ? Computer Science Sport & Art Competition']
+]
+const gallery=dialog.querySelector('.cert-nav')
+const picker=gallery.querySelector('select')
+const trigger=document.querySelector('.certificate')
+trigger.append('Lihat '+certificates.length+' sertifikat ?')
+certificates.forEach(([,name],index)=>picker.add(new Option((index+1)+' / '+certificates.length+'?'+name,index)))
+function showCertificate(index){
+  picker.selectedIndex=(index+certificates.length)%certificates.length
+  const [id,name,role]=certificates[picker.selectedIndex]
+  dialog.querySelector('strong').textContent=name
+  gallery.querySelector('p').textContent=role
+  screenshot.src=src(id)
+  screenshot.alt='Sertifikat Noya Dzakwan Rahman ? '+name+' ? '+role
+  setZoom(false)
+}
+trigger.onclick=()=>{
+  setCase(false)
+  dialog.querySelector('.live-slot').replaceChildren()
+  gallery.hidden=false
+  dialog.classList.add('cert-gallery')
+  showCertificate(0)
+  dialog.showModal()
+}
+dialog.addEventListener('close',()=>{
+  gallery.hidden=true
+  dialog.classList.remove('cert-gallery')
+})
+picker.onchange=()=>showCertificate(picker.selectedIndex)
+const [previousCert,nextCert]=gallery.querySelectorAll('button')
+previousCert.onclick=()=>showCertificate(picker.selectedIndex-1)
+nextCert.onclick=()=>showCertificate(picker.selectedIndex+1)
+dialog.addEventListener('keydown',event=>{
+  if(gallery.hidden||event.target===picker||dialog.classList.contains('enlarged'))return
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault()
+    showCertificate(picker.selectedIndex+(event.key==='ArrowRight'?1:-1))
+  }
+})
 projects.forEach(([title,id,type,description,stack,repo,url],i)=>{
  const isSimawa=id==='simawa'
  const article=document.createElement('article')

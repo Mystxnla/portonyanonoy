@@ -162,3 +162,23 @@ test('Arkavidia leads to the six SIMAWA screens and returns to the book',async({
   await expect(dialog.locator('.screen-notes')).toBeHidden()
   await expect(dialog.locator('.viewport img')).toHaveAttribute('src',/goldtech-/)
 })
+
+test('Certificate gallery opens seven distinct previews and restores focus',async({page})=>{
+  await page.setViewportSize({width:390,height:800})
+  await page.goto('/#award')
+  await page.locator('.certificate').click()
+  const picker=page.getByLabel('Pilih sertifikat')
+  await expect(picker.locator('option')).toHaveCount(7)
+  const sources=new Set()
+  for(let i=0;i<7;i++){
+    await picker.selectOption(String(i))
+    const image=page.locator('dialog img')
+    await image.evaluate(img=>img.decode())
+    sources.add(await image.getAttribute('src'))
+  }
+  expect(sources.size).toBe(7)
+  await page.getByLabel('Sertifikat berikutnya').click()
+  await expect(picker).toHaveValue('0')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.certificate')).toBeFocused()
+})
