@@ -2,7 +2,7 @@
 .night{--accent:#d6bbdf;--ink:var(--midnight);background:var(--ink);color:var(--ivory);position:relative;font-size:clamp(16px,1.28vw,23px)}
 .scene{position:relative;overflow:clip;isolation:isolate;min-height:100svh}
 .moving .scene{position:sticky;top:0;height:100svh}
-.moving #journey{height:455svh}
+.moving #journey{height:375svh}
 .moving #award{height:220svh;background:transparent}
 .moving #process{height:650svh}
 .moving #skills{height:370svh}
@@ -22,7 +22,6 @@
 .sky-track .starfield{right:-25%;bottom:15%}
 .constellation{position:relative;height:36svh;color:#dee0ff}
 .constellation svg{position:absolute;height:min(105%,31vw);overflow:visible;left:50%;top:52%;translate:-50% -50%}
-.constellation text{font:italic 17px Georgia;stroke:none;fill:currentColor}
 .star,.comet{filter:drop-shadow(0 0 9px #b89be5)}
 .trail{stroke-dasharray:1;stroke-width:2}
 .memories,.steps{list-style:none;margin:0;padding:0}
@@ -206,3 +205,9 @@
  .study{padding-bottom:4svh}
  .night-note p{line-height:1.4;margin:.7em 0}
 }
+.night .rubric,.memories small{font-size:clamp(12px,1vw,18px)}
+/* Delay large background requests until their chapter approaches the viewport. */
+#journey:not(.nearby) .hills,
+:is(#award,#skills):not(.nearby) .architecture,
+#work:not(.nearby) :is(.desk,.desk-stage,.desk-decor,.cover,.back-cover),
+#hours:not(.nearby) :is(.salon-window,.velvet){background-image:none}

@@ -3,6 +3,10 @@ export function navigation(){
   const menu=nav.querySelector('button')
   const links=[...nav.querySelectorAll('a')]
   const sections=links.map(link=>document.querySelector(link.hash))
+  // Native fragment navigation also needs a focusable target in reduced motion.
+  for(const section of [...sections,...document.querySelectorAll('.album article')]){
+    section.tabIndex=-1
+  }
   const process=links.findIndex(link=>link.hash==='#process')
   const mobile=matchMedia('(max-width: 940px)')
   const expanded=()=>menu.getAttribute('aria-expanded')==='true'

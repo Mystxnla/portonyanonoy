@@ -64,6 +64,7 @@
     </filter>
   </defs>
 </svg>
+<a class="skip" href="#main">Lewati navigasi</a>
 <nav class="site-nav" aria-label="Navigasi utama">
  <a class="home" href="#top" aria-label="Noya, kembali ke awal"><img src="./iris/n.svg" alt=""></a>
  <button class="menu-toggle" aria-expanded="false" aria-controls="destinations">Menu <span aria-hidden="true"></span></button>
@@ -78,10 +79,10 @@
  </div>
  <a href="#contact">Contact ↗</a>
 </nav>
-<main>
+<main id="main" tabindex="-1">
 <div class="journey" id="top">
 <section class="hero">
-<div class="garden"><img fetchpriority="high" src="./iris/iris.webp" alt=""><i></i></div>
+<div class="garden"><img fetchpriority="high" width="1122" height="1402" src="./iris/flower-720.webp" srcset="./iris/flower-400.webp 400w, ./iris/flower-720.webp 720w, ./iris/flower-1122.webp 1122w" sizes="(max-width: 760px) min(94vw, 50svh), 47vw" alt=""><i></i></div>
 <div class="title">
 <span>Creative Portfolio</span>
 <h1 aria-label="Noya">
@@ -91,7 +92,11 @@
 <path d="M565 102H702V105Q667 114 682 153L736 284L781 171Q801 120 748 105V102H857V105Q818 117 793 172L706 380C673 462 620 527 505 527C353 527 353 357 531 357C680 357 823 461 939 503C806 462 678 364 534 364C417 364 381 519 508 519Q638 519 691 353L609 157Q591 114 565 105"/>
 <path fill-rule="evenodd" d="M811 166C811 105 975 44 975 171V302Q975 357 1025 296Q1040 284 1034 306C1002 371 924 368 918 308C873 381 769 355 769 292C769 212 918 229 918 148C918 90 852 95 838 125C884 147 811 221 811 166M918 178C905 209 829 231 829 287C829 347 886 354 918 295Z"/>
 </svg></h1>
-<a class="down" href="#about"><span>About me</span><b>↓</b></a>
+<div class="hero-actions">
+ <a class="view-work" href="#stemy">Lihat karya ↘</a>
+ <a class="down" href="#about"><span>Tentang aku</span><b aria-hidden="true">↓</b></a>
+ <a class="skip-intro" href="#about">Lewati intro</a>
+</div>
 </div>
 <div class="stage" aria-hidden="true">
   <div class="sky"></div>
@@ -152,7 +157,7 @@
   </div>
    <div class="room-caption">
     <div class="chapter-rule">✦</div>
-    <div class="chapter-title" aria-hidden="true">Selected <br>work</div>
+    <div class="chapter-title" role="heading" aria-level="2" tabindex="-1">Selected <br>work</div>
     <a href="#stemy" class="open-album">Buka album　↓</a>
     <button class="lamp-toggle">Redupkan lampu</button>
    </div>
@@ -209,11 +214,11 @@
   <div class="draft-copy">
    <small class="rubric">STEMY　 /　 Proses desain</small>
    <ol class="steps">
-    <li><h3>Sketch</h3><p>Apa yang perlu dilihat siswa lebih dulu? Di sketsa ini, judul besar dan tiga pilihan utama jadi titik awal.</p></li>
-    <li><h3>Wireframe</h3><p>Judul, penjelasan singkat, lalu tombol. Cuplikan aplikasi di bawahnya mengajak siswa melihat lebih jauh.</p></li>
-    <li><h3>UI Design</h3><p>Oranye menandai aksi utama. Aksen ungu dan ilustrasi kecil memberi kesan bermain di halaman belajar.</p></li>
+    <li><h3>Sketch</h3><p>Bagaimana siswa SMA bisa mencoba STEMY sebelum mengunduhnya? Di sketsa ini, demo mendapat tempat di samping tombol unduh.</p></li>
+    <li><h3>Wireframe</h3><p>Aku ikut menyederhanakan tombol. Di sini, siswa bisa memilih antara mencoba demo, mengunduh aplikasi, atau membaca fitur tanpa membuka menu lain.</p></li>
+    <li><h3>UI Design</h3><p>Aku ikut membuat tur pengenalan untuk pengguna baru. Warna tombol yang konsisten membantu siswa mengenali aksi yang sama saat berpindah layar.</p></li>
     <li><h3>Code</h3><p>Contoh ini memperlihatkan cara menyusun tiga aksi dengan React dan Tailwind CSS agar tetap terbaca di layar kecil.</p></li>
-    <li><h3>Final Product</h3><p>Dari halaman ini, siswa bisa mengunduh aplikasi, mencoba demo, atau mengenal fitur STEMY.</p><button data-example="stemy" aria-haspopup="dialog">Buka preview STEMY ↗</button></li>
+    <li><h3>Final Product</h3><p>Hasil evaluasi SUS masuk kategori sangat baik. Pelajaran buatku sebagai ketua tim, kemudahan memulai sama pentingnya dengan pengalaman belajar di dalam aplikasi.</p><button data-example="stemy" aria-haspopup="dialog">Buka preview STEMY ↗</button></li>
    </ol>
   </div>
   <figure class="drawing">
@@ -270,7 +275,7 @@
  <ol class="crafts">
   <li>
    <h3>UI/UX Design</h3>
-   <p>Aku memetakan alur pengguna, menyusun antarmuka, dan membuat prototipe interaktif. Aku menilai kemudahan penggunaan dengan System Usability Scale.</p>
+   <p>Aku memetakan alur pengguna, menyusun antarmuka, dan membuat prototipe interaktif. Di STEMY, aku memakai System Usability Scale (SUS) untuk menilai kemudahan penggunaan aplikasi.</p>
    <button data-example="lumina" aria-haspopup="dialog">Lihat tampilan Lumina ↗</button>
   </li>
   <li>
@@ -317,7 +322,7 @@
    <circle fill="#ffe5e8" r="3"/>
   </svg>
   <div class="night-note"><small class="rubric">Selepas kerja　 /　 Semarang</small><h2 id="hours-title">After <br>hours</h2>
-   <p>Di luar desain dan kode, aku suka memperhatikan ilustrasi game. Kadang, satu detail kecil bisa jadi ide buat web berikutnya.</p>
+   <p>Aku suka cara ilustrasi Zenless Zone Zero membingkai karakter lewat cahaya. Evelyn di sini dan Astra Yao di bagian kontak adalah interpretasi visual dari karakter HoYoverse.</p>
    <a class="hours-contact" href="#contact">Let’s create together ↘</a>
   </div>
  </div>
@@ -349,7 +354,7 @@
 <dialog aria-labelledby="preview-title" data-lenis-prevent>
 <div class="preview-bar">
  <strong id="preview-title"></strong>
- <a target="_blank" rel="noopener">Live site ↗</a>
+ <span class="live-slot"></span>
  <button class="zoom" aria-pressed="false">Perbesar</button>
  <button class="close" aria-label="Tutup preview" autofocus>×</button>
 </div>

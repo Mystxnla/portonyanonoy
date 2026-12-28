@@ -1,0 +1,62 @@
+import {test,expect} from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+for(const [width,height,reducedMotion] of [[1366,768,'no-preference'],[400,751,'no-preference'],[360,740,'reduce'],[1280,800,'reduce']]){
+  test(width+'px '+reducedMotion,async({page})=>{
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+    await page.setViewportSize({width,height})
+    await page.emulateMedia({reducedMotion})
+    await page.goto('/')
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.skip')).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.view-work')).toBeFocused()
+    await page.keyboard.press('Enter')
+    const preview=page.locator('#stemy .project-preview')
+    await expect(preview).toBeInViewport({ratio:.95})
+    const bounds=await preview.boundingBox()
+    expect(bounds.y).toBeGreaterThanOrEqual((await page.locator('nav').boundingBox()).height-1)
+    await preview.click()
+    await expect(page.locator('dialog a')).toHaveAttribute('href',/^https:/)
+    await page.keyboard.press('Escape')
+    await expect(preview).toBeFocused()
+    await page.goto('/#top')
+    if(width<941)await page.locator('.menu-toggle').click()
+    await page.locator('nav [href="#work"]').press('Enter')
+    await expect(page).toHaveURL(/#work$/)
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#work :is(button,a):focus')).toHaveCount(1)
+    await page.locator('.open-album').click()
+    await expect(preview).toBeInViewport({ratio:.95})
+    expect(errors).toEqual([])
+    if(width===1280){
+      const {violations}=await new AxeBuilder({page}).include('#stemy').withTags(['wcag2a','wcag2aa']).analyze()
+      expect(violations.map(v=>[v.id,v.nodes.map(n=>n.target)])).toEqual([])
+    }
+  })
+}
+
+test('Direct links and deferred artwork',async({page})=>{
+  await page.setViewportSize({width:400,height:751})
+  await page.goto('/#stemy')
+  await expect(page.locator('#stemy .project-preview')).toBeInViewport({ratio:.95})
+  await expect(page.locator('#work')).toHaveClass(/nearby/)
+  await page.goto('/#contact')
+  await expect(page.locator('.contact-art .depth-front image')).toHaveAttribute('href',/astra/)
+  await expect(page.locator('footer a[href^="mailto:"]')).toBeInViewport()
+})
+
+test('Hero keeps later artwork off the initial network path',async({page})=>{
+  const paths=[]
+  page.on('request',req=>paths.push(new URL(req.url()).pathname))
+  await page.setViewportSize({width:400,height:751})
+  await page.goto('/')
+  await expect.poll(()=>page.locator('.garden img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+  expect(paths.filter(path=>/iris-binding|iris-city|iris-hall|astra-v3|temple-/.test(path))).toEqual([])
+  await page.locator('.skip-intro').click()
+  await expect(page.locator('#about h2')).toBeFocused()
+})

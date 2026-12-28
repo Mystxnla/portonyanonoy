@@ -36,7 +36,8 @@ function entrance() {
     .fromTo('.garden',{clipPath:'ellipse(0% 0% at 50% 16%)'},
       {clipPath:'ellipse(106% 106% at 50% 16%)',duration:1.42},.74)
     .from('h1 path',{y:140,scaleY:.12,skewX:-14,transformOrigin:'50% 95%',opacity:0,stagger:.105,duration:1.12},.87)
-    .from('.site-nav,.title > span,.down',{y:26,opacity:0,stagger:.065,duration:.72},1.08)
+    .from('.site-nav,.title > span,.hero-actions',{y:26,opacity:0,stagger:.065,duration:.72},1.08)
+  intro.timeScale(1.65)
   if (scrollY || location.hash) intro.progress(1)
   gsap.to('.down b',{y:8,repeat:-1,yoyo:true,duration:.88,ease:'sine.inOut'})
   gsap.to('.garden i',{rotation:360,duration:13,repeat:-1,ease:'none'})
@@ -55,13 +56,31 @@ function scrolling() {
   const modal=new MutationObserver(()=>dialog.open ? lenis.stop() : lenis.start())
   modal.observe(dialog,{attributes:true,attributeFilter:['open']})
   if(dialog.open) lenis.stop()
-  all('a[href^="#"]:not(.down)').forEach(link=>{
+  all('a[href^="#"]:not(.down,.skip)').forEach(link=>{
     link.addEventListener('click',event=>{
       if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return
       event.preventDefault()
       history.pushState(null,'',link.hash)
       const target=one(link.hash)
-      lenis.scrollTo(target.matches('.album article')?projectPosition(target):target,{duration:1.3,easing:gsap.parseEase('power2.inOut')})
+      const article=target.matches('.album article')
+      const focus=target.id==='work'?one('.chapter-title'):target.querySelector('h2,h3')||target
+      focus.tabIndex=-1
+      // Native hash changes can precede the next Lenis tick. Measure from the real viewport.
+      const destination=article?projectPosition(target):scrollY+target.getBoundingClientRect().top
+      if(article || link.closest('.hero-actions') || event.detail===0){
+        lenis.scrollTo(destination,{immediate:true})
+        // Resolve inert pages before a keyboard user can press Tab again.
+        ScrollTrigger.update()
+        target.dispatchEvent(new Event('anchor-arrival',{bubbles:true}))
+        focus.focus({preventScroll:true})
+        return
+      }
+      lenis.scrollTo(destination,{
+        duration:.75,easing:gsap.parseEase('power2.inOut'),
+        onComplete:()=>{
+          if(location.hash===link.hash && !signal.aborted)focus.focus({preventScroll:true})
+        }
+      })
     },{signal})
   })
   return {lenis,dispose(){
@@ -78,7 +97,7 @@ function playback(trigger,lenis) {
   const controller = new AbortController()
   const {signal} = controller
   let tween
-  label.textContent = 'Play intro'
+  label.textContent = 'Putar intro'
   function stop(){tween?.kill()}
   function play(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
@@ -86,7 +105,7 @@ function playback(trigger,lenis) {
     stop()
     const playhead = {y:window.scrollY}
     tween = gsap.to(playhead,{
-      duration:9, y:trigger.end, ease:'sine.inOut',
+      duration:6, y:trigger.end, ease:'sine.inOut',
       onUpdate:()=>lenis.scrollTo(playhead.y,{immediate:true})
     })
   }
@@ -94,7 +113,7 @@ function playback(trigger,lenis) {
   for (const event of ['wheel','pointerdown','touchstart','keydown','resize']) {
     window.addEventListener(event,stop,{passive:true,signal})
   }
-  return ()=>{stop();controller.abort();label.textContent='About me'}
+  return ()=>{stop();controller.abort();label.textContent='Tentang aku'}
 }
 
 function journey(lenis) {
@@ -125,11 +144,18 @@ function journey(lenis) {
     title.style.visibility = open===1 ? 'hidden' : ''
     garden?.seek(t)
   }
-  import('./temple.js').then(({createTemple})=>{
-    if(stopped) return
-    garden = createTemple(stage)
-    render()
-  }).catch(()=>stage.classList.add('fallback'))
+  // Load WebGL only when the visitor actually enters the opening scene.
+  const wake=()=>{
+    if(stopped || scrollY<=0 || scrollY>=hero.parentElement.offsetHeight-hero.offsetHeight)return
+    window.removeEventListener('scroll',wake)
+    import('./temple.js').then(({createTemple})=>{
+      if(stopped) return
+      garden = createTemple(stage)
+      render()
+    }).catch(()=>stage.classList.add('fallback'))
+  }
+  window.addEventListener('scroll',wake,{passive:true})
+  wake()
 
   const timeline=gsap.timeline({
     defaults:{ease:'none'},
@@ -139,7 +165,7 @@ function journey(lenis) {
     }
   })
   timeline.to(scene,{time:1,duration:1,onUpdate:render},0)
-    .to('.title > span,.down',{autoAlpha:0,duration:.064},0)
+    .to('.title > span,.hero-actions',{autoAlpha:0,duration:.064},0)
     .to('.garden img',{scale:1.55,xPercent:25,yPercent:12,duration:.21},0)
 
     .to('.pearl',{y:'14svh',duration:.5},.24)
@@ -160,6 +186,7 @@ function journey(lenis) {
   const stopPlayback=playback(timeline.scrollTrigger,lenis)
   return ()=>{
     stopPlayback()
+    window.removeEventListener('scroll',wake)
     stopped=true
     garden?.dispose()
     stage.style.clipPath=stage.style.transform=title.style.visibility=title.firstElementChild.style.transform=''

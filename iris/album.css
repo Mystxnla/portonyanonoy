@@ -69,3 +69,12 @@
  .copy p{line-height:1.42;font-size:14px}
  .copy .links{gap:1em;font-size:13px}
 }
+.copy small,.project-preview span{color:#573551}
+@media(min-width:761px) and (min-aspect-ratio:6/5){
+ .album .print{padding-inline:min(1.85vw,3svh)}
+ .copy .links{flex-wrap:wrap}
+}
+@media(min-height:700px){
+ .copy .links,.project-preview span{font-size:max(14px,1.05vw)}
+ .copy small{font-size:max(12px,.94vw)}
+}

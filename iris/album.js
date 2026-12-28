@@ -19,7 +19,7 @@ function revealStudy(work){
     .to('.wing',{xPercent:i=>i?103:-103,duration:1.33},.61)
     .set('.threshold',{autoAlpha:0},1.96)
     .fromTo('.room-caption',{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out'},1.32)
-  return entrance
+  return entrance.timeScale(1.6)
 }
 
 export function workSequence(){
@@ -194,7 +194,7 @@ export function workSequence(){
   function seek(t,immediate=false){
     if(t>.035 && entrance.progress()<1)entrance.timeScale(3.2)
     if(t>.53 && entrance.progress()<1)entrance.progress(1)
-    if(t===0)entrance.timeScale(1)
+    if(t===0)entrance.timeScale(1.6)
     camera.time(Math.min(t,camera.duration()))
     room.inert=t>.43
     stage.inert=t<camera.duration()
@@ -220,6 +220,15 @@ export function workSequence(){
       seek(self.progress*run,true)
       positionBook()
     }})
+  // Give keyboard users an interactive spread before the next Tab.
+  function arrive({target}){
+    entrance.progress(1)
+    const index=pages.findIndex(({el})=>el===target)
+    if(index>=0)show(index,true)
+  }
+  work.addEventListener('anchor-arrival',arrive)
+  const finishEntrance=()=>entrance.progress(1)
+  room.addEventListener('focusin',finishEntrance)
   function followHash(){
     const index=pages.findIndex(({el})=>'#'+el.id===location.hash)
     if(index>=0)window.scrollTo(0,projectPosition(pages[index].el))
@@ -227,6 +236,8 @@ export function workSequence(){
   window.addEventListener('hashchange',followHash)
   const initial=requestAnimationFrame(followHash)
   gsap.context().add(()=>()=>{
+    room.removeEventListener('focusin',finishEntrance)
+    work.removeEventListener('anchor-arrival',arrive)
     cancelAnimationFrame(initial)
     window.removeEventListener('hashchange',followHash)
     portrait.removeEventListener('change',layout)

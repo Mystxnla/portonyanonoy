@@ -8,6 +8,16 @@ import './navigation.css'
 import './interlude.css'
 import { navigation } from './navigation.js'
 import { prepareChapters } from './chapters.js'
+const backgrounds=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue
+    target.classList.add('nearby')
+    const foreground=target.querySelector('.depth-front image')
+    if(foreground)foreground.setAttribute('href',target.querySelector('.contact-art img').src)
+    backgrounds.unobserve(target)
+  }
+},{rootMargin:'110% 0px'})
+document.querySelectorAll('#journey,#award,#work,#skills,#hours,#contact').forEach(section=>backgrounds.observe(section))
 prepareChapters(src)
 import { layerArt } from './layers.js'
 const album=document.querySelector('.album')
@@ -32,9 +42,16 @@ dialog.querySelector('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 function openPreview(title,id,url){
    dialog.querySelector('strong').textContent=title
-   const live=dialog.querySelector('a')
-   live.hidden=!url
-   live.href=url||''
+   const slot=dialog.querySelector('.live-slot')
+   slot.replaceChildren()
+   if(url){
+     const link=document.createElement('a')
+     link.href=url
+     link.target='_blank'
+     link.rel='noopener'
+     link.textContent='Live site ↗'
+     slot.append(link)
+   }
    screenshot.src=src(id)
    screenshot.alt=id==='dimas-ti-amli-2026'?'Sertifikat '+title:'Tampilan web '+title
    dialog.showModal()
@@ -52,12 +69,12 @@ projects.forEach(([title,id,type,description,stack,repo,url],i)=>{
     <small>${stack}</small>
     <div class="links">
     ${url?'<a href="'+url+'">Live site ↗</a>':''}<a href="https://github.com/Mystxnla/${repo}">GitHub ↗</a>
-    ${i===0?'<a href="'+src('dimas-ti-amli-2026')+'">Sertifikat ↗</a>':''}</div>
+    ${i===0?'<a href="#process">Studi kasus ↓</a>':''}</div>
    </div>
    <div class="print">
     <div class="flourish" aria-hidden="true"></div>
     <button class="project-preview" aria-label="Perbesar tampilan web ${title}" aria-haspopup="dialog">
-     <img src="${src(id)}" alt="Tampilan web ${title}" decoding="async" width="1280" height="800">
+     <img src="${src(id)}" alt="Tampilan web ${title}" loading="lazy" decoding="async" width="1280" height="800">
      <span>Perbesar ↗</span>
     </button>
     <div class="folio" aria-hidden="true">—　${["I","II","III","IV","V"][i]}　—</div>

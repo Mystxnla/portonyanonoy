@@ -70,3 +70,6 @@
   content:'';position:absolute;z-index:-1;inset:0 0 -45%;pointer-events:none;
   background:linear-gradient(#f7f1e8d9,transparent)
 }
+.site-nav,.site-nav.compact{font-size:clamp(14px,1vw,17px)}
+.site-nav:not(.compact){--accent:#643c70}
+@media(min-width:941px) and (max-width:1100px){#destinations{gap:14px}}

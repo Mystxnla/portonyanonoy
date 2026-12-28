@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 const one = q => document.querySelector(q)
 const all = q => [...document.querySelectorAll(q)]
 const stars = [0, -48, 28, -24]
-const dates = ['2021', '2023', '2025', '2026']
 
 // Each constellation segment has the same horizontal travel as its caption.
 function drawSky(){
@@ -14,8 +13,7 @@ function drawSky(){
     const x=i*320
     const segment=i ? '<path class="trail" pathLength="1" d="M'+(x-320)+' '+stars[i-1]+' L'+x+' '+y+'"/>' : ''
     return segment+'<g transform="translate('+x+' '+y+')">'+
-      '<g class="star"><circle r="29"/><circle r="34"/><use href="#lozenge"/></g>'+
-      '<text y="-58" text-anchor="middle">'+dates[i]+'</text></g>'
+      '<g class="star"><circle r="29"/><circle r="34"/><use href="#lozenge"/></g></g>'
   }).join('')
   sky.innerHTML='<svg viewBox="-160 -135 320 270" fill="none" stroke="currentColor">'+
     '<g class="star-map"><path opacity=".34" d="M-450 -80L-235 -12L-122 34L0 0L320 -48L640 28L960 -24L1120 -72L1440 0 M-122 34L-48 111L132 58L320 -48L446 51L640 28L754 -68L960 -24 M-126 -102L0 0L185 -92"/>'+
@@ -92,8 +90,8 @@ function memories(){
         .fromTo(all('.trail')[i-1],{strokeDashoffset:1},{strokeDashoffset:0,duration:.72},t)
     }
     const mark=all('.star')[i]
-    if(i)route.from(mark,{scale:.42,opacity:.4,transformOrigin:'center',duration:.42},i-.36)
-    if(i<stars.length-1)route.to(mark,{scale:.42,opacity:.4,transformOrigin:'center',duration:.42},i+.35)
+    if(i)route.from(mark,{scale:.62,opacity:.85,transformOrigin:'center',duration:.42},i-.36)
+    if(i<stars.length-1)route.to(mark,{scale:.62,opacity:.85,transformOrigin:'center',duration:.42},i+.35)
   })
   gsap.timeline({scrollTrigger:{trigger:'#award',start:'top bottom',end:'top top',scrub:true}})
     // Hold the sky behind the expanding star until the hall fills the screen.

@@ -14,7 +14,7 @@ a{color:inherit;text-underline-offset:.36em;text-decoration-thickness:1px}
 a:hover{color:#724978}
 .hero{position:relative;height:100svh;min-height:49vw;overflow:hidden;background:radial-gradient(ellipse at 35% 50%,#fcfaf7,transparent 70%),var(--ivory)}
 .garden{mix-blend-mode:multiply;position:absolute;right:-1%;bottom:0;width:47%;height:91%;mask-image:linear-gradient(to right,transparent,#000 16%)}
-.garden img{filter:url(#ivory-paper) saturate(.89);width:100%;height:100%;display:block;mask-image:linear-gradient(transparent,#000 2%)}
+.garden img{object-fit:contain;object-position:right bottom;filter:url(#ivory-paper) saturate(.89);width:100%;height:100%;display:block;mask-image:linear-gradient(transparent,#000 2%)}
 .garden i{position:absolute;top:7.6%;left:40.7%;width:19.6%;height:15.7%;border-radius:50%}
 .garden i:before{content:'✦';color:#986126;position:absolute;top:-.76em;left:48%;font-size:1.3vw}
 .title{position:absolute;width:min(62vw,120svh);left:2%;top:22%;pointer-events:none}
@@ -97,7 +97,7 @@ h1 svg{overflow:visible;transform-origin:46.442% 42.264%}
 body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  
- .moving .journey{height:430svh}
+ .moving .journey{height:365svh}
  .moving #about{position:relative;margin-top:-100svh;min-height:100svh}
  .moving .hero{position:sticky;top:0;min-height:0}
  .moving .stage,.moving .curtain,.sky,.dawn,.stage canvas{display:block;position:absolute;inset:0;pointer-events:none}
@@ -211,4 +211,28 @@ body:has(dialog[open]){overflow:hidden}
  .crafts li{padding-left:8vw}
  .crafts li::before{font-size:18px;line-height:1.7}
  .crafts h3{font-size:clamp(26px,7.4vw,46px)}
+}.skip{position:fixed;z-index:40;top:8px;left:8px;padding:12px 18px;background:var(--plum);color:white;transform:translateY(-140%)}
+.skip:focus{transform:none}
+.hero-actions{position:absolute;left:1.2vw;top:80%;display:grid;grid-template-columns:auto auto;align-items:center;gap:0 1.25em;pointer-events:auto;font-size:clamp(14px,1.12vw,20px)}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap}
+.hero-actions .down{position:static;font:inherit;margin:0;letter-spacing:.01em}
+.hero-actions .view-work{background:#391e41;color:#fff9f0;border-radius:40px;padding:.6em 1.3em;text-decoration:none}
+.view-work:hover{background:#613c67}
+.skip-intro{grid-column:1;justify-self:center;font-size:.94em}
+body:not(.moving) .skip-intro{display:none}
+:focus-visible{outline:3px solid #875397;outline-offset:4px;box-shadow:0 0 0 4px white}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+body:not(.moving) article{scroll-margin-top:5rem}
+body:not(.moving) .hero-actions{display:flex}
+@media(max-aspect-ratio:6/5),(max-width:1100px){
+ .hero-actions{top:102%;left:0;display:flex;gap:clamp(8px,3vw,20px);font-size:clamp(13px,3.4vw,16px);background:#f7f1e8ed;border-radius:32px;padding-right:12px}
+ .hero-actions .view-work{padding-inline:.85em}
+ .hero-actions .down:before,.hero-actions b{display:none}
 }
+@media(max-height:500px) and (orientation:landscape){
+ .hero-actions{top:80%;font-size:13px}
+}
+@media(min-aspect-ratio:6/5){
+ footer .contact-art{left:12%;width:88%;mask-image:linear-gradient(90deg,transparent 3%,#0003 32%,#000 71%)}
+}
+#contact:not(.nearby) .contact-coin>div::before{background-image:none}

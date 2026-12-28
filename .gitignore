@@ -41,3 +41,7 @@ dist/
 .env*
 !.env.example
 *.log
+test-results/
+playwright-report/
+/iris/iris.webp
+!/public/robots.txt

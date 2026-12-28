@@ -53,7 +53,7 @@ export function layerArt(container,id){
   frame.append(image)
   atmosphere(frame,id)
   const prop=edges[id] ? `<defs><clipPath id="edge-${id}"><path d="${edges[id]}"/></clipPath></defs>
-    <image href="${image.getAttribute('src')}" width="1672" height="941" clip-path="url(#edge-${id})"/>` : overlays[id]
+    <image width="1672" height="941" clip-path="url(#edge-${id})"/>` : overlays[id]
   frame.insertAdjacentHTML('beforeend',`<svg class="depth-front" viewBox="0 0 1672 941" aria-hidden="true"><g class="lift">${prop}</g></svg>`)
 
   const motion=matchMedia('(prefers-reduced-motion:no-preference)')
