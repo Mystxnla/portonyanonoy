@@ -120,7 +120,7 @@ function marble(){
   return m
 }
 
-export function createTemple(stage){
+export function createTemple(stage,grove){
   const canvas=document.createElement('canvas')
   const context=canvas.getContext('webgl2',{antialias:true,alpha:true})
   if(!context){stage.classList.add('fallback');return}
@@ -129,6 +129,7 @@ export function createTemple(stage){
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.shadowMap.autoUpdate=false
   const scene=new T.Scene()
+  if(grove)scene.add(grove)
   const camera=new T.PerspectiveCamera(45,1,.08,160)
   const mirror=camera.clone()
   const target=new T.WebGLRenderTarget(1,1)
@@ -188,7 +189,7 @@ export function createTemple(stage){
   const orb=add(new T.SphereGeometry(1,96,64),new T.ShaderMaterial({
     vertexShader:moonVertex,fragmentShader:moonFragment,uniforms:{lunar:{value:lunar}}
   }))
-  orb.position.set(0,2.45,-5)
+  orb.position.set(0,grove?4.55:2.45,-5)
   orb.rotation.set(.04,-PI/2,-.16)
   const halo=new T.Sprite(new T.SpriteMaterial({map:haloTexture(),blending:T.AdditiveBlending,opacity:.8,depthWrite:false,fog:false}))
   halo.position.copy(orb.position)
@@ -199,6 +200,7 @@ export function createTemple(stage){
   pool.rotation.x=-PI/2
 
   let t=0,running=false,disposed=false,ready=false,dirty=true
+  let visible=!grove,still=false
   let lastDraw=-1
   function draw(time){
     if(!dirty && time-lastDraw<1/30-.001)return
@@ -207,13 +209,14 @@ export function createTemple(stage){
     if(dirty){
       const travel=smoothstep(t,.12,.87)
       const arrive=smoothstep(t,.77,.98)
-      const z=lerp(18,7.1,travel)-arrive*6.2
-      const y=lerp(3.55,1.24,travel)
-      const aim=lerp(2.72,1.92,travel)+arrive*.53
-      camera.position.set(0,y,z)
+      const z=grove?lerp(19,8,t):lerp(18,7.1,travel)-arrive*6.2
+      const y=grove?lerp(2.8,1.45,t):lerp(3.55,1.24,travel)
+      const aim=grove?lerp(2.16,3.04,t):lerp(2.72,1.92,travel)+arrive*.53
+      const x=grove?sin(t*PI*2)*Math.min(camera.aspect,1)*.63:0
+      camera.position.set(x,y,z)
       camera.lookAt(0,aim,-5)
       // Mirror across the horizontal plane. Only the ripples change at rest.
-      mirror.position.set(0,-y,z)
+      mirror.position.set(x,-y,z)
       mirror.lookAt(0,-aim,-5)
       pool.visible=false
       renderer.setRenderTarget(target)
@@ -223,9 +226,10 @@ export function createTemple(stage){
       dirty=false
     }
     renderer.render(scene,camera)
+    if(still)wake()
   }
   function wake(){
-    const active=ready&&!disposed&&!document.hidden&&t>0&&t<.96
+    const active=ready&&!disposed&&!document.hidden&&visible&&(!still||dirty)&&(!!grove || t>0&&t<.96)
     if(active===running)return
     running=active
     if(active)gsap.ticker.add(draw)
@@ -250,8 +254,12 @@ export function createTemple(stage){
       mesh.computeBoundingSphere()
     }
     for(const arch of arches)arch.scale.x=spread
+    if(grove){
+      grove.scale.x=spread
+      grove.scale.y=.94
+    }
     renderer.shadowMap.needsUpdate=true
-    orb.scale.setScalar(1.72*Math.min(1,.24+aspect*.82))
+    orb.scale.setScalar((grove?1.48:1.72)*Math.min(1,.24+aspect*.82))
     halo.scale.setScalar(orb.scale.x*8)
     vista.position.set(0,18,-65)
     vista.scale.set(Math.max(112,aspect*72),39,1)
@@ -260,6 +268,7 @@ export function createTemple(stage){
     renderer.getDrawingBufferSize(uniforms.resolution.value)
     target.setSize(Math.ceil(canvas.width*.42),Math.ceil(canvas.height*.42))
     dirty=true
+    wake()
   }
   resize()
   const observer=new ResizeObserver(resize)
@@ -276,6 +285,7 @@ export function createTemple(stage){
     stage.classList.add('ready')
   }).catch(()=>stage.classList.add('fallback'))
   return {
+    setVisible(on,reduced){visible=on;still=reduced;wake()},
     seek(value){if(t!==value)dirty=true;t=value;wake()},
     dispose(){
       disposed=true

@@ -4,21 +4,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const one = q => document.querySelector(q)
 const all = q => [...document.querySelectorAll(q)]
-const stars = [0, -48, 28, -24]
-
-// Each constellation segment has the same horizontal travel as its caption.
 function drawSky(){
-  const sky=one('.constellation')
-  const nodes=stars.map((y,i)=>{
-    const x=i*320
-    const segment=i ? '<path class="trail" pathLength="1" d="M'+(x-320)+' '+stars[i-1]+' L'+x+' '+y+'"/>' : ''
-    return segment+'<g transform="translate('+x+' '+y+')">'+
-      '<g class="star"><circle r="29"/><circle r="34"/><use href="#lozenge"/></g></g>'
-  }).join('')
-  sky.innerHTML='<svg viewBox="-160 -135 320 270" fill="none" stroke="currentColor">'+
-    '<g class="star-map"><path opacity=".34" d="M-450 -80L-235 -12L-122 34L0 0L320 -48L640 28L960 -24L1120 -72L1440 0 M-122 34L-48 111L132 58L320 -48L446 51L640 28L754 -68L960 -24 M-126 -102L0 0L185 -92"/>'+
-    '<g fill="currentColor">'+[[-235,-12],[-122,34],[-48,111],[132,58],[446,51],[754,-68],[1120,-72],[185,-92]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.8"/>').join('')+'</g>'+
-    nodes+'<circle class="comet" r="5" fill="white"/></g></svg>'
+  const marks=[0,1,2,3].map(i=>'<circle cx="'+(i*60)+'" r="3"/>').join('')
+  one('.constellation').innerHTML='<svg viewBox="-12 -12 204 24" fill="none" stroke="currentColor">'+
+    '<path d="M0 0H180" opacity=".48"/>'+marks+
+    '<path class="comet" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9" fill="currentColor"/></svg>'
 }
 function observeSculpture(el){
   let active=false, model, loading=false
@@ -97,24 +87,20 @@ function memories(){
   const route=sequence('#journey')
   const tree=one('.sakura')
   route.to(tree,{journeyTime:1,duration:3.5,ease:'none',onUpdate:()=>tree.redraw?.()},0)
-  captions(route,'.memories li',0)
+  const moments=all('.memories li')
+  gsap.set(moments.slice(1),{autoAlpha:0})
+  moments.forEach((el,i)=>{
+    if(i)route.set(el,{autoAlpha:1},i-.25)
+    if(i<moments.length-1)route.set(el,{autoAlpha:0},i+.75)
+  })
+
   route.to('.hills',{scale:1.16,xPercent:-5,duration:3.5,ease:'none'},0)
     .to('.sky-track .starfield',{xPercent:-18,duration:3.5,ease:'none'},0)
-  stars.forEach((y,i)=>{
-    const t=i-.64
-    if(i){
-      route.to('.star-map',{x:-320*i,y:-y,duration:.72},t)
-        .to('.comet',{x:320*i,y,duration:.72},t)
-        .fromTo(all('.trail')[i-1],{strokeDashoffset:1},{strokeDashoffset:0,duration:.72},t)
-    }
-    const mark=all('.star')[i]
-    if(i)route.from(mark,{scale:.62,opacity:.85,transformOrigin:'center',duration:.42},i-.36)
-    if(i<stars.length-1)route.to(mark,{scale:.62,opacity:.85,transformOrigin:'center',duration:.42},i+.35)
-  })
+  for(let i=1;i<4;i++)route.to('.comet',{x:60*i,duration:.5},i-.5)
   gsap.timeline({scrollTrigger:{trigger:'#award',start:'top bottom',end:'top top',scrub:true}})
     // Hold the sky behind the expanding star until the hall fills the screen.
     .to('.sky-track',{yPercent:100,duration:1,ease:'none'},0)
-    .to('.comet',{scale:17,transformOrigin:'center',duration:.55,ease:'power2.in'},0)
+    .to('.constellation',{opacity:0,duration:.35},0)
     .to('.sky-track .memories,.sky-track h2',{opacity:0,duration:.35},0)
     .fromTo('.hall',{yPercent:-100},{yPercent:0,duration:1,ease:'none'},0)
     .fromTo('.hall',{clipPath:'circle(0vmax at 50% 33%)'},

@@ -1,4 +1,5 @@
 ﻿import * as T from 'three'
+import {createTemple} from './temple.js'
 
 // Five cleft petals, anthers and buds share a single transparent atlas tile.
 function spray(){
@@ -41,16 +42,7 @@ function spray(){
 }
 
 export function sakura(frame){
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
-  frame.append(renderer.domElement)
-  const scene=new T.Scene()
-  const camera=new T.PerspectiveCamera(34,1,.1,60)
   const tree=new T.Group()
-  scene.add(tree,new T.HemisphereLight(0xffe2e5,0x674375,1.5))
-  const rim=new T.DirectionalLight(0xffcba3,3)
-  rim.position.set(-5,5,1)
-  scene.add(rim)
-
   let seed=376
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
   const wood=[],flowers=[]
@@ -83,44 +75,30 @@ export function sakura(frame){
       }
     }
   }
-  const trunk=[[3.3,-5.7,0],[2.1,-3.2,.35],[2.45,-1.6,.55],[1.55,-.38,.3],[1.7,.85,0],[.94,1.6,.2],[.32,2.62,.3]].map(p=>new T.Vector3(...p))
-  trunk.slice(1).forEach((p,i)=>limb(trunk[i],p,.48-i*.061))
-  for(const [i,angle,length] of [[2,2.82,1.24],[3,2.46,1.32],[3,.74,1.6],[4,3.06,1.44],[5,1.12,1.21],[6,2.74,1.41],[6,1.82,.92]]){
-    twig(trunk[i],angle,length,.095,4)
+  // Anchor the flowering boughs inside alternating columns.
+  for(const [side,z] of [[1,10],[-1,4],[1,-2],[-1,-8],[1,-14]]){
+    for(let i=0;i<5;i++){
+      const angle=.15+rand()*.88
+      twig(new T.Vector3(side*4.4,4.05+i*.46,z),
+        side>0?Math.PI-angle:angle,.64+rand()*.41,.043,3)
+    }
   }
-  const branches=new T.InstancedMesh(new T.CylinderGeometry(.68,1,8),new T.MeshStandardMaterial({color:0x492339}),wood.length)
+  const branches=new T.InstancedMesh(new T.CylinderGeometry(.68,1,1,8),new T.MeshStandardMaterial({color:0x492339}),wood.length)
   wood.forEach((m,i)=>branches.setMatrixAt(i,m))
-  const blossoms=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:spray(),alphaTest:.36,side:T.DoubleSide}),flowers.length)
+  const blossoms=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshLambertMaterial({map:spray(),alphaTest:.36,side:T.DoubleSide,emissive:0x55233b}),flowers.length)
   flowers.forEach(([m,color],i)=>{
     blossoms.setMatrixAt(i,m)
     blossoms.setColorAt(i,color)
   })
   tree.add(branches,blossoms)
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-  let pending=false,active=false
-  function render(){
-    pending=false
-    if(!active)return
-    const t=reduce.matches ? .5 : frame.journeyTime
-    camera.position.set((t-.5)*3.4,.35+t*.72,16.5)
-    camera.lookAt(0,.65,0)
-    tree.rotation.z=(t-.5)*.045
-    renderer.render(scene,camera)
-  }
+  const temple=createTemple(frame,tree)
+  if(!temple)return
+  let active=false
   frame.redraw=()=>{
-    if(active&&!pending){
-      pending=true
-      requestAnimationFrame(render)
-    }
+    temple.seek(reduce.matches ? .32 : frame.journeyTime)
+    temple.setVisible(active,reduce.matches)
   }
-  new ResizeObserver(([{contentRect:{width,height}}])=>{
-    if(!width||!height)return
-    camera.aspect=width/height
-    camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.4,Math.sqrt(510000/(width*height))))
-    renderer.setSize(width,height,false)
-    frame.redraw()
-  }).observe(frame)
   new IntersectionObserver(([entry])=>{
     active=entry.isIntersecting
     frame.redraw()
