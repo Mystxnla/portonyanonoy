@@ -6,7 +6,7 @@
 }
 .salon-window{background:#24172e url('/salon/iris-city.webp') center 27%/cover;scale:1.035}
 .window-reflections i{position:absolute;width:2.5px;aspect-ratio:1;border-radius:50%;background:#fdf3fc;box-shadow:0 0 7px #f5cff6;opacity:.64}
-.window-reflections i:nth-child(5n){width:clamp(11px,1.35vw,35px);opacity:.32;filter:blur(5px);background:#f7d1f3}
+.window-reflections i:nth-child(5n){width:clamp(11px,1.35vw,35px);opacity:.32;background:radial-gradient(#f7d1f3,transparent 70%)}
 .room-scene{
  position:absolute;pointer-events:none;top:0;left:73%;translate:-73% 0;
  width:max(107vw,181svh);aspect-ratio:1672/941;transform-origin:76% 28%
@@ -14,17 +14,17 @@
 .edge-light,.evelyn-plane,.room-image,.moonbeam,.pane-shadow,.filament{
  position:absolute;inset:0;width:100%;height:100%
 }
-.edge-light{filter:drop-shadow(-1px -1px 1px #f5d4ffbd) drop-shadow(-6px -2px 11px #bf99f845)}
+.study.in-view :is(.room-scene,.salon-window){will-change:transform}
 .evelyn-plane{clip-path:url(#evelyn-outline);isolation:isolate}
-.room-image{filter:url(#midnight-palette) saturate(.91)}
+.room-image{filter:url(#midnight-palette)}
 .evelyn-plane::after{
  content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(119deg,#baa7ff66 23%,transparent 58%,#6c153127 100%);
- mix-blend-mode:soft-light
+ opacity:.48
 }
-.pane-shadow{width:160%;left:-30%;background:linear-gradient(128deg,transparent 15%,#351d38b0 31%,#27132d40 31.2% 45%,#28133391 45.4% 49%,#27132d23 49.25% 58%,#331b4499 58.4% 60%,transparent 60.3% 66%,#49204d77 66.4%);mix-blend-mode:multiply;opacity:.45;filter:blur(2px)}
-.moonbeam{background:linear-gradient(125deg,transparent 58%,#ebe4ff26 62%,#ebe4ff55 70%,transparent 70.3% 71%,#d2b5ff46 71.3%,transparent 76%);mix-blend-mode:screen;opacity:.61;filter:blur(2px)}
-.filament{overflow:visible;filter:drop-shadow(0 0 5px #ed789482)}
+.pane-shadow{width:160%;left:-30%;background:linear-gradient(128deg,transparent 15%,#351d38b0 31%,#27132d40 31.2% 45%,#28133391 45.4% 49%,#27132d23 49.25% 58%,#331b4499 58.4% 60%,transparent 60.3% 66%,#49204d77 66.4%);opacity:.32}
+.moonbeam{background:linear-gradient(125deg,transparent 58%,#ebe4ff26 62%,#ebe4ff55 70%,transparent 70.3% 71%,#d2b5ff46 71.3%,transparent 76%);opacity:.48}
+.filament{overflow:visible}
 .needle,.strand{opacity:0}
 .moving .needle,.moving .strand{opacity:1}
 .salon-mist{background:linear-gradient(90deg,#150e24ed,#1c1027d8 25%,#200f261a 46%,transparent 62%),linear-gradient(#15102070,transparent 16% 72%,#200f25a6)}
@@ -48,7 +48,7 @@ body:not(.moving) .velvet.right{transform:translateX(94%)}
 #hours .night-note :is(a,small){color:#e1c2d7}
 #hours .night-note a:hover{color:white}
 .study .outro-shadow{z-index:1;opacity:0;background:linear-gradient(#241331,#181023)}
-.loose-end{width:100%;height:100%;z-index:4;opacity:0;filter:drop-shadow(0 0 7px #f05594aa)}
+.loose-end{width:100%;height:100%;z-index:4;opacity:0}
 .encore .coin-string{position:absolute;top:0;left:50%;translate:-50%;height:50%;width:3px;background:linear-gradient(90deg,#6d1238,#ff9aaf,#6d1238);transform-origin:50% 0;box-shadow:0 0 10px #ee75945c}
 @media(prefers-reduced-motion:no-preference){
  .study.in-view .window-reflections i{animation:glimmer 6s ease-in-out infinite alternate}

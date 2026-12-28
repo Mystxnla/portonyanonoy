@@ -128,10 +128,9 @@
   <h2 class="rubric" id="journey-title">The Journey</h2>
   <div class="constellation" aria-hidden="true"></div>
   <ol class="memories">
-   <li><small>2021 — 2024</small><h3>Jakarta</h3><p>Di IT Club SMAN 48 Jakarta, aku mulai belajar pemrograman dan desain grafis.</p></li>
-   <li><small>2023</small><h3>Freedom Cup</h3><p>Aku ikut mencari dukungan dana untuk acara sekolah dan menjaga ketertiban selama acara berlangsung.</p></li>
-   <li><small>2025</small><h3>Semarang</h3><p>Aku mulai kuliah Sistem Informasi di UNNES dan ikut mengoordinasikan program saat magang di HIMA ILKOM.</p></li>
-   <li><small>2026</small><h3>Tim STEMY</h3><p>Aku memimpin tim untuk merancang pengalaman belajar matematika dan sains bagi siswa SMA.</p></li>
+   <li><small>2021 — 2024</small><h3>Masa SMA</h3><p>Di IT Club SMAN 48 Jakarta, aku mulai belajar pemrograman dan desain grafis.</p></li>
+   <li><small>2025</small><h3>Masuk kuliah</h3><p>Aku mulai kuliah Sistem Informasi di UNNES, Semarang. Saat magang di HIMA ILKOM, aku ikut mengoordinasikan program mahasiswa.</p></li>
+   <li><small>2026</small><h3>Lomba pertama</h3><p>Di DIMAS-TI AMLI, aku memimpin tim desain STEMY. Kami menyederhanakan tombol dan membuat tur pengenalan untuk siswa SMA.</p></li>
    <li class="arkavidia"><small>Sekarang　 /　 ITB</small><h3>Academya Arkavidia</h3>
     <p>Aku sedang mengikuti kelas UI/UX Design di Academya Arkavidia 11.0 ITB. Bersama tim, aku merancang alur pengajuan beasiswa di SIMAWA Mobile.</p>
     <a href="#simawa">Lihat SIMAWA Mobile ↓</a>
@@ -224,7 +223,7 @@
    <ol class="steps">
     <li><h3>Sketch</h3><p>Bagaimana siswa SMA bisa mencoba STEMY sebelum mengunduhnya? Di sketsa ini, demo mendapat tempat di samping tombol unduh.</p></li>
     <li><h3>Wireframe</h3><p>Aku ikut menyederhanakan tombol. Di sini, siswa bisa memilih antara mencoba demo, mengunduh aplikasi, atau membaca fitur tanpa membuka menu lain.</p></li>
-    <li><h3>UI Design</h3><p>Aku ikut membuat tur pengenalan untuk pengguna baru. Warna tombol yang konsisten membantu siswa mengenali aksi yang sama saat berpindah layar.</p></li>
+    <li><h3>UI Design</h3><p>Di STEMY, aku ikut membuat tur pengenalan. Coba ubah warna dan huruf pada konsep pelajaran ini. Apakah tombolnya masih mudah ditemukan?</p></li>
     <li><h3>Code</h3><p>Contoh ini memperlihatkan cara menyusun tiga aksi dengan React dan Tailwind CSS agar tetap terbaca di layar kecil.</p></li>
     <li><h3>Final Product</h3><p>Hasil evaluasi SUS masuk kategori sangat baik. Pelajaran buatku sebagai ketua tim, kemudahan memulai sama pentingnya dengan pengalaman belajar di dalam aplikasi.</p><button data-example="stemy" aria-haspopup="dialog">Buka preview STEMY ↗</button></li>
    </ol>
@@ -253,7 +252,31 @@
      <path d="M488 410q-19 -1 -31 -16l12 1m-12 -1l5 11M113 90l-10 46l29 -28l-44 8l41 13Z M663 186q21 0 20 -24q-1 21 22 24q-23 4 -22 26q0 -23 -20 -26Z"/>
     </svg>
     <img class="finished" alt="Halaman depan STEMY" loading="lazy">
-    <div class="pigments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="simulation" role="img" aria-label="Konsep STEMY, pelajaran interaktif tentang orbit planet">
+     <div class="sample-nav">✦ STEMY <span>Fisika　 /　 01</span></div>
+     <svg viewBox="0 0 300 340" aria-hidden="true">
+      <defs>
+       <clipPath id="planet"><circle cx="158" cy="165" r="83"/></clipPath>
+       <pattern id="sky-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor"/></pattern>
+      </defs>
+      <rect width="300" height="340" fill="url(#sky-dots)" opacity=".22"/>
+      <g transform="rotate(-32 158 165)" fill="none" stroke="currentColor">
+       <ellipse cx="158" cy="165" rx="154" ry="119" stroke-dasharray="3 6"/>
+       <ellipse cx="158" cy="165" rx="169" ry="37" stroke-width="3"/>
+       <circle cx="158" cy="165" r="83" fill="var(--accent-ui)" stroke="none"/>
+       <g clip-path="url(#planet)" stroke="var(--paper)">
+        <path d="M46 120Q145 173 255 117M45 133Q145 189 255 130M60 199Q150 237 255 192" stroke-width="6" opacity=".38"/>
+        <circle cx="196" cy="197" r="85" fill="var(--paper)" opacity=".16"/>
+       </g>
+       <path d="M-11 165a169 37 0 0 0 338 0" stroke-width="4"/>
+       <circle cx="166" cy="46" r="14" fill="var(--action)"/>
+      </g>
+      <path fill="currentColor" d="M65 47q0 20 20 20-20 0-20 20 0-20-20-20 20 0 20-20M234 254q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14"/>
+     </svg>
+     <strong>Kenapa planet<br>tetap di orbit?</strong>
+     <div>Ubah kecepatan planet dan amati<br>bagaimana lintasannya berubah.</div>
+     <span class="sample-action">Mulai eksperimen ↗</span>
+    </div>
     <pre class="snippet"><code><b>const</b> layout = 'flex flex-wrap gap-3'
 
 <b>function</b> Actions({ actions }) {
@@ -268,6 +291,38 @@
   )
 }</code></pre>
    </div>
+   <form class="lab" aria-labelledby="lab-title">
+    <strong id="lab-title">Coba desainmu</strong>
+    <div>Klik warna atau ketik kode HEX untuk mengubah simulasi orbit.</div>
+    <div class="options">
+     <fieldset class="colors"><legend>Warna simulasi</legend>
+      <div><label for="pick-paper">Latar</label>
+       <input id="pick-paper" type="color" name="paper" value="#161331">
+       <input aria-label="HEX Latar" type="text" value="#161331" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+      <div><label for="pick-text">Teks</label>
+       <input id="pick-text" type="color" name="text" value="#fff5dd">
+       <input aria-label="HEX Teks" type="text" value="#fff5dd" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+      <div><label for="pick-action">Tombol</label>
+       <input id="pick-action" type="color" name="action" value="#ffbd76">
+       <input aria-label="HEX Tombol" type="text" value="#ffbd76" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+      <div><label for="pick-accent-ui">Planet</label>
+       <input id="pick-accent-ui" type="color" name="accent-ui" value="#ac87ee">
+       <input aria-label="HEX Planet" type="text" value="#ac87ee" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+     </fieldset>
+     <fieldset><legend>Tipografi</legend>
+      <label><input type="radio" name="type" value="Modern" checked>Modern</label>
+      <label><input type="radio" name="type" value="Formal">Formal</label>
+      <label><input type="radio" name="type" value="Ramah">Ramah</label>
+     </fieldset>
+    </div>
+    <output aria-live="polite"></output>
+    <button type="button" aria-pressed="false">Lihat desain awal</button>
+    <button type="reset">Reset</button>
+   </form>
    <figcaption>Rekonstruksi proses desain　✦　STEMY</figcaption>
   </figure>
  </div>
@@ -282,18 +337,18 @@
  <header><small class="rubric">The Observatory</small><h2 id="skills-title">Keahlian</h2></header>
  <ol class="crafts">
   <li>
-   <h3>UI/UX Design</h3>
+   <span class="skill-index">1 / 3</span><h3>UI/UX Design</h3>
    <p>Aku memetakan alur pengguna, menyusun antarmuka, dan membuat prototipe interaktif. Di STEMY, aku memakai System Usability Scale (SUS) untuk menilai kemudahan penggunaan aplikasi.</p>
-   <button data-example="nala" aria-haspopup="dialog">Lihat tampilan Nala ↗</button>
+   <button data-example="stemy" aria-haspopup="dialog">Lihat tampilan STEMY ↗</button>
   </li>
   <li>
-   <h3>Creative Development</h3>
+   <span class="skill-index">2 / 3</span><h3>Creative Development</h3>
    <p>Aku membangun web dengan React, TypeScript, dan Tailwind CSS. Di Atur.in, aku memisahkan mode demo dari login agar panitia bisa mencoba ruang kerja tanpa membuat akun.</p>
    <button data-example="aturin" aria-haspopup="dialog">Lihat tampilan Atur.in ↗</button>
   </li>
   <li>
-   <h3>Accessibility</h3>
-   <p>Di STEMY, aku ikut menyederhanakan tombol dan membuat tur pengenalan. Tim kami meraih <em>Best Accessibility Design</em> di DIMAS-TI AMLI Nasional 2026.</p>
+   <span class="skill-index">3 / 3</span><h3>Accessibility</h3>
+   <p>Aku ikut menyederhanakan tombol di STEMY agar siswa bisa membedakan aksi unduh dan coba demo. Aku juga ikut membuat tur pengenalan. Tim kami meraih <em>Best Accessibility Design</em> di DIMAS-TI AMLI Nasional 2026.</p>
    <button data-example="stemy" aria-haspopup="dialog">Lihat tampilan STEMY ↗</button>
   </li>
  </ol>

@@ -4,7 +4,7 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 export function prepareInterlude(){
   const dust=document.querySelector('.window-reflections')
   // The larger out-of-focus lights sit in a different plane from the dust.
-  for(let i=0;i<32;i++){
+  for(let i=0;i<16;i++){
     const dot=document.createElement('i')
     dot.style.cssText='left:'+(i*47%97)+'%;top:'+(i*29%94)+'%;animation-delay:-'+(i*.81)+'s'
     dust.append(dot)
@@ -27,6 +27,7 @@ export function interlude(){
   const light=wire.querySelector('circle')
   // The final stitch is pinned to the spool, even if the viewport resizes.
   const spool=study.querySelector('.spool')
+  const guide=paths[0].cloneNode(false)
   const string={progress:0}
   function follow(){
     if(!string.progress)return
@@ -38,7 +39,9 @@ export function interlude(){
       ? 'M'+x+' '+y+' C'+w*.86+' '+h*.66+' '+w*1.09+' '+h*.985+' '+w*.5+' '+(h+3)
       : 'M'+x+' '+y+' C'+(x-w*.25)+' '+(y+h*.14)+' '+w*.22+' '+h*.77+' '+w*.5+' '+(h+3)
     paths.forEach(p=>p.setAttribute('d',d))
-    const pt=paths[0].getPointAtLength(paths[0].getTotalLength()*string.progress)
+    // Sample off-DOM to avoid forcing layout after writing the visible paths.
+    guide.setAttribute('d',d)
+    const pt=guide.getPointAtLength(guide.getTotalLength()*string.progress)
     light.setAttribute('cx',pt.x)
     light.setAttribute('cy',pt.y)
   }
@@ -47,7 +50,7 @@ export function interlude(){
     .fromTo(fabric,{x:0,xPercent:0,scaleX:1,transformOrigin:i=>i?'100% 50%':'0% 50%'},
       {xPercent:i=>i?57:-54,scaleX:.63,duration:1.93},0)
     .fromTo('.salon-window',{scale:1.18},{scale:1.04,duration:2.08,ease:'power2.out'},.13)
-    .fromTo('.evelyn-plane',{filter:'brightness(.62)'},{filter:'brightness(1)',duration:1.1,clearProps:'filter'},.3)
+    .fromTo('.evelyn-plane',{opacity:.76},{opacity:1,duration:1.1},.3)
     .fromTo('.night-note>*',{y:26,autoAlpha:0},{autoAlpha:1,y:0,stagger:.085,duration:.87,ease:'power2.out'},1.15)
   ScrollTrigger.create({trigger:'#hours',start:'top 43%',animation:reveal,toggleActions:'play none none none'})
   ScrollTrigger.create({trigger:'#hours',start:'top bottom',onLeaveBack:()=>reveal.pause(0).timeScale(1)})

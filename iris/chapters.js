@@ -1,3 +1,4 @@
+import {setupLab} from './lab.js'
 import {hallOpening} from './gate-motion.js'
 import { prepareInterlude, interlude } from './interlude.js'
 import gsap from 'gsap'
@@ -61,6 +62,7 @@ export function prepareChapters(src){
   observer.observe(frame)
   prepareInterlude()
   all('.proof').forEach(img=>img.src=src('dimas-ti-amli-2026'))
+  setupLab()
   one('.finished').src=src('stemy')
   all('.sculpture').forEach(observeSculpture)
   const lamp=one('.lampshade'),toggle=one('.lamp-toggle')
@@ -88,10 +90,11 @@ function sequence(trigger){
 // All chapters can be read as plain, consecutive sections with reduced motion.
 function captions(tl,selector,offset){
   const items=all(selector)
+  gsap.set(items.slice(1),{autoAlpha:0})
   items.forEach((el,i)=>{
     const start=offset+i
-    if(i)tl.from(el,{autoAlpha:0,y:18,duration:.22},start-.27)
-    if(i<items.length-1)tl.to(el,{autoAlpha:0,y:-18,duration:.22},start+.51)
+    if(i)tl.set(el,{autoAlpha:1},start-.35)
+    if(i<items.length-1)tl.set(el,{autoAlpha:0},start+.65)
   })
   tl.to({},{duration:.5},offset+items.length-1)
 }
@@ -143,7 +146,7 @@ function process(){
   const section=one('#process')
   const intro=one('.frontispiece'), body=one('.drafting')
   const steps=all('.steps li')
-  const visuals=['.pencil','.draft','.finished','.snippet','.finished']
+  const visuals=['.pencil','.draft','.simulation','.snippet','.finished']
   const layers=all('.drawing .layers > *')
   let current
   function select({progress}){
@@ -154,7 +157,7 @@ function process(){
     body.toggleAttribute('data-inactive',index<0)
     steps.forEach((step,i)=>step.toggleAttribute('data-inactive',i!==index))
     layers.forEach(layer=>{
-      const visible=index>=0 && (layer.matches(visuals[index]) || index===2 && layer.matches('.pigments'))
+      const visible=index>=0 && layer.matches(visuals[index])
       layer.toggleAttribute('data-inactive',!visible)
     })
     section.dataset.step=String(index)
