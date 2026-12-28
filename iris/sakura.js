@@ -1,82 +1,52 @@
-﻿import * as T from 'three'
+import * as T from 'three'
+import {irisDoor} from './iris-door.js'
+import {doorHeight,ease,fov,gateMotion} from './gate-motion.js'
+import {pavingMaterial} from './paving.js'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import cherry from './cherry.glb?url'
 
-
-// Five cleft petals, anthers and buds share a single transparent atlas tile.
-function spray(){
-  const tile=document.createElement('canvas')
-  tile.width=tile.height=256
-  const c=tile.getContext('2d')
-  for(const [x,y,r,a] of [[54,87,47,-.6],[162,55,48,.3],[202,136,43,.7],[85,188,54,.2],[129,119,65,0]]){
-    c.save()
-    c.translate(x,y)
-    c.rotate(a)
-    c.scale(r/60,r/60)
-    const tint=c.createRadialGradient(0,0,3,0,0,58)
-    tint.addColorStop(0,'#a74374')
-    tint.addColorStop(.45,'#ffc8dc')
-    tint.addColorStop(1,'#fff4ef')
-    c.fillStyle=tint
-    for(let i=0;i<5;i++){
-      c.rotate(Math.PI*.4)
-      c.beginPath()
-      c.moveTo(0,0)
-      c.bezierCurveTo(-36,-28,-24,-57,-6,-59)
-      c.lineTo(0,-50)
-      c.lineTo(6,-59)
-      c.bezierCurveTo(24,-57,36,-28,0,0)
-      c.fill()
-    }
-    c.fillStyle='#ffdf9f'
-    for(let i=0;i<9;i++){
-      c.rotate(Math.PI*2/9)
-      c.fillRect(-1,1,2,15)
-      c.beginPath()
-      c.arc(0,16,2.6,0,Math.PI*2)
-      c.fill()
-    }
-    c.restore()
+// Share the decoded trunk, branches and canopy across the hillside.
+function grove(scene,source,ground,bend,rand){
+  source.updateMatrixWorld(true)
+  const trees=[]
+  for(let i=0;i<13;i++){
+    const side=i%2?1:-1
+    const d=.6+i*2.72+rand()*.7
+    const x=bend(d)+side*(4.6+rand()*1.85+ease(d,16,20)*2.4)
+    const tree=new T.Object3D()
+    tree.position.set(x,ground(x,d)-.26,-d)
+    tree.rotation.y=rand()*Math.PI*2
+    tree.scale.setScalar(.79+rand()*.21)
+    tree.updateMatrix()
+    trees.push(tree.matrix)
   }
-  const texture=new T.CanvasTexture(tile)
-  texture.colorSpace=T.SRGBColorSpace
-  return texture
+  source.traverse(node=>{
+    if(!node.isMesh)return
+    const petals=node.material.alphaTest>0
+    const material=new T.MeshLambertMaterial({
+      map:node.material.map,vertexColors:!!node.geometry.attributes.color,
+      color:petals?0xffbcd5:0xbd8a91,emissive:petals?0x260a19:0x090309,
+      side:node.material.side,alphaTest:petals ? .42 : 0
+    })
+    const mesh=new T.InstancedMesh(node.geometry,material,trees.length)
+    mesh.name=node.name
+    trees.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix.clone().multiply(node.matrixWorld)))
+    mesh.castShadow=true
+    scene.add(mesh)
+  })
 }
 
-export function sakura(frame){
+export async function sakura(frame){
+  const model=new GLTFLoader().loadAsync(cherry).catch(error=>{
+    console.warn('Sakura model unavailable',error)
+  })
   let seed=376
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
-  const wood=[],flowers=[]
-  const up=new T.Vector3(0,1,0)
   const dummy=new T.Object3D()
-  function limb(a,b,r){
-    const delta=b.clone().sub(a)
-    dummy.position.copy(a).lerp(b,.5)
-    dummy.scale.set(r,delta.length()+r*.68,r)
-    dummy.quaternion.setFromUnitVectors(up,delta.normalize())
-    dummy.updateMatrix()
-    wood.push(dummy.matrix.clone())
-  }
-  function twig(start,angle,len,width,level){
-    const mid=start.clone().add(new T.Vector3(Math.cos(angle),Math.sin(angle),rand()-.5).multiplyScalar(len*.54))
-    angle+=rand()*.95-.48
-    const end=mid.clone().add(new T.Vector3(Math.cos(angle),Math.sin(angle),rand()-.5).multiplyScalar(len*.54))
-    limb(start,mid,width)
-    limb(mid,end,width*.8)
-    if(level){
-      twig(end,angle+.15+rand()*.55,len*.71,width*.58,level-1)
-      twig(end,angle-.16-rand()*.53,len*.65,width*.54,level-1)
-    }else{
-      for(let i=0;i<7;i++){
-        dummy.position.copy(end).add(new T.Vector3(rand()-.5,rand()-.5,rand()-.5).multiplyScalar(.65))
-        dummy.rotation.set(rand()-.5,rand()-.5,rand()*6)
-        dummy.scale.setScalar(.27+rand()*.55)
-        dummy.updateMatrix()
-        flowers.push([dummy.matrix.clone(),new T.Color().setHSL(.92+rand()*.06,.48,.46+rand()*.45)])
-      }
-    }
-  }
   // World distance follows the old hill road, towards negative Z.
-  const {sin,cos,abs,exp}=Math
-  const bend=d=>2.65*sin(d*.31-.8)+.68*sin(d*.54)
+  const {sin,cos,abs}=Math
+  const {lerp}=T.MathUtils
+  const bend=d=>lerp(2.65*sin(d*.31-.8)+.68*sin(d*.54),-1.25,ease(d,18,24))
   const ground=(x,d)=>{
     const r=abs(x-bend(d))
     return .5*sin(.24*d)+.26*cos(.51*d)+Math.min(1,Math.max(0,r-1.45)*.6)*
@@ -84,22 +54,26 @@ export function sakura(frame){
        Math.max(0,r-2)*(.21+.18*sin(.32*d+x*.23)))
   }
   const scene=new T.Scene()
-  const camera=new T.PerspectiveCamera(53,1,.12,85)
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
+  const mobile=matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency<=4
+  const camera=new T.PerspectiveCamera(fov,1,.12,85)
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:false})
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
   renderer.shadowMap.autoUpdate=false
-  const light=new T.DirectionalLight(0xffdcc0,3.3)
+  const light=new T.DirectionalLight(0xffdfb7,4.35)
   light.position.set(10,13,-31)
   light.target.position.set(0,0,-13)
   light.castShadow=true
   Object.assign(light.shadow.camera,{left:-19,right:19,top:20,bottom:-20,near:.2,far:58})
   light.shadow.camera.updateProjectionMatrix()
-  light.shadow.mapSize.set(1536,1536)
+  const shadowSize=mobile?1024:2048
+  light.shadow.mapSize.set(shadowSize,shadowSize)
+  light.shadow.radius=mobile?1.5:2.8
+  light.shadow.bias=-.00012
   light.shadow.normalBias=.026
   renderer.shadowMap.needsUpdate=true
-  scene.fog=new T.FogExp2(0xffc2b6,.044)
-  scene.add(light,light.target,new T.HemisphereLight(0xffedff,0x845787,1.32))
+  scene.fog=new T.FogExp2(0xffcbbf,.036)
+  scene.add(light,light.target,new T.HemisphereLight(0xffedff,0x805599,1.05))
   function batch(geometry,material,matrices,shadow=false){
     const mesh=new T.InstancedMesh(geometry,material,matrices.length)
     matrices.forEach(([m,c],i)=>{
@@ -107,7 +81,7 @@ export function sakura(frame){
       if(c)mesh.setColorAt(i,c)
     })
     mesh.castShadow=shadow
-    mesh.receiveShadow=true
+    mesh.receiveShadow=false
     scene.add(mesh)
   }
   function stamp(list,x,y,z,w,h,l,color,angle=0){
@@ -117,7 +91,7 @@ export function sakura(frame){
     dummy.updateMatrix()
     list.push([dummy.matrix.clone(),new T.Color(color)])
   }
-  const terrain=new T.PlaneGeometry(48,62,220,320)
+  const terrain=new T.PlaneGeometry(38,55,108,184)
   terrain.rotateX(-Math.PI/2)
   const vertices=terrain.attributes.position
   const colors=[]
@@ -131,7 +105,7 @@ export function sakura(frame){
   }
   terrain.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   terrain.computeVertexNormals()
-  const hill=new T.Mesh(terrain,new T.MeshStandardMaterial({vertexColors:true}))
+  const hill=new T.Mesh(terrain,new T.MeshLambertMaterial({vertexColors:true}))
   hill.receiveShadow=true
   scene.add(hill)
   // Continuous inlaid border and staggered joints cut into the paving.
@@ -143,42 +117,13 @@ export function sakura(frame){
     pos.setXYZ(i,bend(d)+pos.getX(i),ground(bend(d),d)+.038,-d)
   }
   paving.computeVertexNormals()
-  const stone=new T.MeshStandardMaterial({color:0xe5b5a8,roughness:.68})
-  stone.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec2 tileUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n tileUV=uv;')
-    shader.fragmentShader='varying vec2 tileUV;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
-      vec2 p=tileUV*vec2(3.,74.);
-      p.x+=.5*mod(floor(p.y),2.);
-      float n=fract(sin(dot(floor(p),vec2(9.53,17.31)))*125.7);
-      vec2 seam=min(fract(p),1.-fract(p));
-      float f=min(seam.x,seam.y);
-      float edge=min(tileUV.x,1.-tileUV.x);
-      float grain=fract(sin(dot(tileUV,vec2(116.,221.)))*613.23);
-      diffuseColor.rgb*= (.36+.33*n+.07*grain)*(.6+.4*smoothstep(.003,.024,f));
-      if(edge<.063)diffuseColor.rgb=vec3(.22,.11,.12);
-      if(abs(edge-.049)<.006||abs(edge-.018)<.003)diffuseColor.rgb=vec3(1.,.57,.18);
-    `)
-  }
+  const stone=pavingMaterial()
   const road=new T.Mesh(paving,stone)
   road.receiveShadow=true
   scene.add(road)
-  // Trunks grow from the bank and split into layered, wind-swept crowns.
-  for(let i=0;i<19;i++){
-    const side=i%2?1:-1,d=2+i*2.28+rand()*.8
-    const x=bend(d)+side*(4.28+rand()*2.1)
-    const base=new T.Vector3(x,ground(x,d)-.28,-d)
-    const knee=base.clone().add(new T.Vector3(side*.29,1.65,.2))
-    const fork=knee.clone().add(new T.Vector3(-side*.53,1.08,.18))
-    limb(base,knee,.28)
-    limb(knee,fork,.21)
-    for(let j=0;j<6;j++){
-      const angle=.32+j*.5+rand()*.2
-      twig(fork,angle,.88+rand()*.61,.128,3)
-    }
-  }
-  batch(new T.CylinderGeometry(.69,1,1,9),new T.MeshStandardMaterial({color:0x391d33}),wood.map(m=>[m]),true)
-  const bloom=new T.MeshLambertMaterial({map:spray(),alphaTest:.35,side:T.DoubleSide,emissive:0x361126})
-  batch(new T.PlaneGeometry(),bloom,flowers,true)
+  const gateX=bend(30)
+  const gateY=ground(gateX,30)+.056
+  const swingDoor=irisDoor(scene,gateX,gateY,-30)
   const lanterns=[],windows=[],blades=[],petals=[]
   const glow=document.createElement('canvas')
   glow.width=glow.height=128
@@ -190,7 +135,7 @@ export function sakura(frame){
   ctx.fillStyle=gradient
   ctx.fillRect(0,0,128,128)
   const flame=new T.SpriteMaterial({map:new T.CanvasTexture(glow),opacity:.68,blending:T.AdditiveBlending,depthWrite:false})
-  for(let i=0;i<14;i++){
+  for(let i=0;i<9;i++){
     const d=1+i*3.28,x=bend(d)+(i%2?1:-1)*1.65,y=ground(x,d)
     const bronze=0x512835
     stamp(lanterns,x,y+.35,-d,.1,.84,.1,bronze)
@@ -207,10 +152,10 @@ export function sakura(frame){
   const cube=new T.BoxGeometry()
   batch(cube,new T.MeshStandardMaterial(),lanterns,true)
   batch(cube,new T.MeshBasicMaterial(),windows)
-  for(let i=0;i<22000;i++){
-    const d=rand()*42-2,x=bend(d)+(rand()>.5?1:-1)*(1.38+rand()**2*7)
+  for(let i=0;i<(mobile?3300:6400);i++){
+    const d=rand()*33-2,x=bend(d)+(rand()>.5?1:-1)*(1.38+rand()**2*4)
     const h=.045+rand()*.235
-    stamp(blades,x,ground(x,d)+h*.37,-d,.014+rand()*.022,h,.012,
+    stamp(blades,x,ground(x,d)+h*.37,-d,.018+rand()*.032,h,.012,
       [0x9c516d,0x6d3759,0xdd8393,0xffbd9e][i%4],rand()*6)
     if(i%4===0){
       const a=bend(d)+(rand()-.5)*4.8
@@ -223,19 +168,37 @@ export function sakura(frame){
   grass.computeVertexNormals()
   batch(grass,new T.MeshLambertMaterial({side:T.DoubleSide}),blades)
   batch(new T.OctahedronGeometry(),new T.MeshLambertMaterial(),petals)
+  const asset=await model
+  if(asset){
+    grove(scene,asset.scene,ground,bend,rand)
+    frame.classList.add('has-grove')
+  }
+  await renderer.compileAsync(scene,camera)
   frame.append(renderer.domElement)
+  const cameraCenter=gateY+doorHeight/2
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   let active=false,pending=false
   function draw(){
     pending=false
-    if(!active)return
+    if(!active || (!reduce.matches && frame.gatewayTime>=.96))return
     const t=reduce.matches ? .28 : frame.journeyTime
-    const d=t*24-1
+    const d=t*24-1-(gateMotion(0,camera.aspect).distance-7)*ease(t,.55,1)
     const wide=camera.aspect>1.2
-    camera.position.set(bend(d)*.8,ground(bend(d),d)+2.24+.38*cos(t*6),-d)
-    camera.lookAt(bend(d+6)*.58-(wide?1.25:0),1.1,-d-7)
+    const p=reduce.matches ? 0 : frame.gatewayTime
+    const settle=ease(t,.70,1)
+    const center=ease(p,0,.3)
+    const {angle,distance}=gateMotion(p,camera.aspect)
+    swingDoor(angle)
+    const offset=wide?1.35*(1-center):0
+    const eye=lerp(ground(bend(d),d)+2.24+.38*cos(t*6),cameraCenter,settle)
+    camera.position.set(lerp(bend(d)*.8,gateX,settle),eye,p>0?distance-30:-d)
+    const focusX=lerp(bend(d+6)*.58-(wide?1.25:0),gateX-offset,settle)
+    camera.lookAt(focusX,lerp(1.1,cameraCenter+(wide ? .63 : -.96)*(1-center),settle),camera.position.z-7)
     renderer.render(scene,camera)
-    frame.classList.add('ready')
+    if(!frame.classList.contains('ready')){
+      frame.classList.add('ready')
+      frame.dispatchEvent(new Event('grove-ready'))
+    }
   }
   frame.redraw=()=>{
     if(active&&!pending){pending=true;requestAnimationFrame(draw)}
@@ -244,13 +207,13 @@ export function sakura(frame){
     if(!width||!height)return
     camera.aspect=width/height
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.4,Math.sqrt(980000/(width*height))))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.4,Math.sqrt((mobile?580000:970000)/(width*height))))
     renderer.setSize(width,height,false)
     frame.redraw()
   }).observe(frame)
   new IntersectionObserver(([entry])=>{
     active=entry.isIntersecting
     frame.redraw()
-  },{rootMargin:'20% 0px'}).observe(frame)
+  },{rootMargin:'85% 0px'}).observe(frame)
   reduce.addEventListener('change',frame.redraw)
 }

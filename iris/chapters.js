@@ -1,3 +1,4 @@
+import {hallOpening} from './gate-motion.js'
 import { prepareInterlude, interlude } from './interlude.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -12,27 +13,37 @@ function drawSky(){
 }
 function observeSculpture(el){
   let active=false, model, loading=false
-  const observer=new IntersectionObserver(async ([entry])=>{
-    active=entry.isIntersecting
-    if(active && !loading){
-      loading=true
-      try{
-        const { sculpture }=await import('./sculpture.js')
-        model=sculpture(el,el.closest('section').id)
-      }catch(error){
-        console.warn('Using still artwork',error)
-        observer.disconnect()
-      }
+  async function prepare(){
+    if(loading)return
+    loading=true
+    try{
+      const {sculpture}=await import('./sculpture.js')
+      model=await sculpture(el,el.closest('section').id)
+      model.visible(active)
+    }catch(error){
+      console.warn('Using still artwork',error)
+      observer.disconnect()
     }
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+    active=entry.isIntersecting
+    if(active)prepare()
     model?.visible(active)
-  },{rootMargin:'18% 0px'})
+  })
   observer.observe(el)
+  if(el.closest('#award')){
+    one('.sakura').addEventListener('grove-ready',()=>{
+      if(window.requestIdleCallback)window.requestIdleCallback(prepare,{timeout:1400})
+      else setTimeout(prepare,400)
+    },{once:true})
+  }
 }
 
 export function prepareChapters(src){
   drawSky()
   const frame=one('.sakura')
   frame.journeyTime=0
+  frame.gatewayTime=0
   for(let i=0;i<9;i++){
     const petal=document.createElement('i')
     petal.style.cssText='right:'+(i*17%83)+'%;animation-delay:-'+(i*2.7)+'s;animation-duration:'+(9+i%5)+'s'
@@ -43,9 +54,9 @@ export function prepareChapters(src){
     observer.disconnect()
     try{
       const {sakura}=await import('./sakura.js')
-      sakura(frame)
+      await sakura(frame)
     }catch(error){console.warn('Journey uses the still sky',error)}
-  },{rootMargin:'35% 0px'})
+  },{rootMargin:'95% 0px'})
   observer.observe(frame)
   prepareInterlude()
   all('.proof').forEach(img=>img.src=src('dimas-ti-amli-2026'))
@@ -89,25 +100,38 @@ function memories(){
   route.to(tree,{journeyTime:1,duration:3.5,ease:'none',onUpdate:()=>tree.redraw?.()},0)
   const moments=all('.memories li')
   gsap.set(moments.slice(1),{autoAlpha:0})
+  route.to('.sky-track h2',{autoAlpha:0,duration:.28},2.12)
   moments.forEach((el,i)=>{
     if(i)route.set(el,{autoAlpha:1},i-.25)
     if(i<moments.length-1)route.set(el,{autoAlpha:0},i+.75)
   })
 
-  route.to('.hills',{scale:1.16,xPercent:-5,duration:3.5,ease:'none'},0)
-    .to('.sky-track .starfield',{xPercent:-18,duration:3.5,ease:'none'},0)
   for(let i=1;i<4;i++)route.to('.comet',{x:60*i,duration:.5},i-.5)
-  gsap.timeline({scrollTrigger:{trigger:'#award',start:'top bottom',end:'top top',scrub:true}})
-    // Hold the sky behind the expanding star until the hall fills the screen.
+  const hall=one('.hall')
+  let aspect
+  function project(){
+    const p=tree.gatewayTime
+    hall.style.clipPath=hallOpening(p,aspect)
+    tree.redraw?.()
+  }
+  function measure(){
+    aspect=tree.clientWidth/Math.max(1,tree.clientHeight)
+    project()
+  }
+  measure()
+  gsap.timeline({scrollTrigger:{trigger:'#award',start:'top bottom',end:'top top',scrub:true,invalidateOnRefresh:true,onRefresh:measure}})
     .to('.sky-track',{yPercent:100,duration:1,ease:'none'},0)
-    .to('.constellation',{opacity:0,duration:.35},0)
-    .to('.sky-track .memories,.sky-track h2',{opacity:0,duration:.35},0)
     .fromTo('.hall',{yPercent:-100},{yPercent:0,duration:1,ease:'none'},0)
-    .fromTo('.hall',{clipPath:'circle(0vmax at 50% 33%)'},
-      {clipPath:'circle(92vmax at 50% 33%)',duration:.65,ease:'power2.inOut'},.35)
-    .from('.hall .architecture',{scale:1.15,duration:1},0)
-    .from('.inscription > :not(button)',{autoAlpha:0,y:38,stagger:.07,duration:.5},.34)
-    .from('.certificate',{autoAlpha:0,y:32,duration:.27},.72)
+    .to('.sky-track .memories,.constellation,.sakura i',{autoAlpha:0,duration:.19},0)
+    .to(tree,{'--shade':.16,duration:.32},0)
+    .to(tree,{gatewayTime:1,duration:1,ease:'none',onUpdate:project},0)
+    .fromTo('.hall .sculpture',{x:()=>innerWidth>innerHeight?-innerWidth*.18:0},{x:0,duration:.39,ease:'power1.inOut'},.53)
+    .from('.inscription',{autoAlpha:0,y:22,duration:.21},.73)
+  gsap.context().add(()=>()=>{
+    hall.style.clipPath=''
+    tree.gatewayTime=0
+    tree.redraw?.()
+  })
   sequence('#award')
     .to('.hall .architecture',{scale:1.06,duration:1},0)
     .to('.hall .starfield',{yPercent:-15,duration:1},0)

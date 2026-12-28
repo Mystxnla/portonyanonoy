@@ -97,3 +97,30 @@ test('Short desktop hero, Journey and complete Process steps',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   await expect(page.locator('.steps li:visible')).toHaveCount(5)
 })
+
+test('Sakura grove and reversible gate to the award hall',async({page})=>{
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
+  await page.setViewportSize({width:390,height:800})
+  await page.goto('/#journey')
+  await expect(page.locator('.sakura.has-grove.ready')).toHaveCount(1,{timeout:12000})
+  const entrance=async t=>{
+    await page.evaluate(t=>scrollBy(0,document.querySelector('#award').getBoundingClientRect().top+(t-1)*innerHeight),t)
+    await expect.poll(()=>page.locator('.sakura').evaluate(el=>el.gatewayTime)).toBeCloseTo(t,2)
+  }
+  const hall=page.locator('.hall')
+  await entrance(.15)
+  const closed=await hall.evaluate(el=>el.style.clipPath)
+  await entrance(.56)
+  const gap=await hall.evaluate(el=>el.style.clipPath)
+  expect(gap).not.toEqual(closed)
+  expect(gap).toContain('inset')
+  await entrance(1)
+  await expect(hall).toHaveCSS('clip-path','none')
+  await expect(page.locator('.hall .sculpture.ready canvas')).toBeVisible()
+  await expect(page.locator('.certificate')).toBeInViewport()
+  await entrance(.15)
+  await expect(hall).toHaveCSS('clip-path',closed)
+  expect(errors).toEqual([])
+})

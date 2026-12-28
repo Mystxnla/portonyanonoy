@@ -215,7 +215,7 @@
 .sakura{position:absolute;inset:0;pointer-events:none}
 .sakura canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .55s}
 .sakura.ready canvas{opacity:1}
-.sakura::after{content:"";position:absolute;inset:0;background:linear-gradient(#140a25bf,transparent 26%,transparent 46%,#160c2694 66%,#150c24c2 98%),radial-gradient(ellipse,transparent 43%,#1b0d2c5c)}
+.sakura::after{content:"";opacity:var(--shade,1);position:absolute;inset:0;background:linear-gradient(#140a25bf,transparent 26%,transparent 46%,#160c2694 66%,#150c24c2 98%),radial-gradient(ellipse,transparent 43%,#1b0d2c5c)}
 .sky-track .memories,.sky-track h2{position:relative;text-shadow:0 2px 12px #22132c}
 .sky-track .rubric{color:#fff1df}
 .sky-track .memories small{display:block;color:#ffe0b7;margin-bottom:1.3svh}
@@ -224,7 +224,7 @@
 .sky-track .constellation{height:4svh;margin:38svh auto 2svh;color:#ffdaaa}
 .sky-track .constellation svg{height:100%;width:min(210px,52vw);overflow:visible}
 .sky-track .comet{filter:drop-shadow(0 0 5px #ffbf98)}
-.hall .architecture{box-shadow:inset 0 0 15vw #2e1634}
+.hall .architecture{filter:none;box-shadow:inset 0 0 15vw #2e1634}
 @media(max-aspect-ratio:1/1){
  .moving .sky-track .memories h3{font-size:min(12vw,8svh)}
  .sky-track .memories p{max-width:34ch}

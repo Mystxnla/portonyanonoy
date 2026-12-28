@@ -26,3 +26,7 @@ Vite menyalin isi `public/` ke hasil build. Untuk rilis gunakan checkout bersih 
 ## Ilustrasi
 
 Evelyn dan Astra Yao berasal dari Zenless Zone Zero milik HoYoverse. Ilustrasi di portofolio ini merupakan interpretasi karakter untuk bagian After Hours dan Contact.
+
+## Aset Journey
+
+Pohon sakura menggunakan [Cherry Blossom Tree v1, LOD1 dari tevy](https://tevy.dev/models/cherry-blossom-tree) dengan lisensi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Versi lokal di `iris/cherry.glb` memakai tekstur WebP dan mesh yang sudah didekode agar browser tidak perlu memuat transcoder. Ketiga belas pohon berbagi geometri dan tekstur. Empat tekstur `brass-*.webp` menyimpan pantulan studio untuk piala dan ornamen observatorium.

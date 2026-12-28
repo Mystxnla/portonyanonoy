@@ -1,7 +1,6 @@
 import * as T from 'three'
 
-// The two exhibits share a palette and a studio reflection map. Warm vertical
-// lights in a plum room read as long highlights on turned brass and enamel.
+
 function painting(w,h,paint){
   const canvas=document.createElement('canvas')
   canvas.width=w
@@ -11,21 +10,22 @@ function painting(w,h,paint){
   tex.colorSpace=T.SRGBColorSpace
   return tex
 }
-const reflections=painting(512,256,(ctx,w,h)=>{
-  const sky=ctx.createLinearGradient(0,0,0,h)
-  for(const [t,c] of [[0,'#f8f1f6'],[.32,'#785682'],[.5,'#2c1637'],[.63,'#110a19'],[.86,'#997794'],[1,'#30132c']]) sky.addColorStop(t,c)
-  ctx.fillStyle=sky
-  ctx.fillRect(0,0,w,h)
-  for(const [x,width,height] of [[12,3,124],[61,20,153],[121,11,116],[133,2,111],[187,42,154],[268,7,130],[285,2,124],[318,22,117],[441,34,145],[486,4,173]]){
-    ctx.fillStyle='#f8f4f2'
-    ctx.fillRect(x,29,width,height)
-  }
-})
-reflections.mapping=T.EquirectangularReflectionMapping
-const gold=new T.MeshStandardMaterial({color:0xd4b18e,metalness:.91,roughness:.23})
-const edge=new T.MeshStandardMaterial({color:0xe2c9b6,metalness:.79,roughness:.16})
-const enamel=new T.MeshStandardMaterial({color:0x311738,metalness:.48,roughness:.26})
-const garnet=new T.MeshStandardMaterial({color:0x951539,metalness:.38,roughness:.15,flatShading:true})
+// Studio reflections baked from the four original metal/enamel materials.
+const caps=import.meta.glob('./brass-*.webp',{eager:true,query:'?url',import:'default'})
+const loader=new T.TextureLoader()
+const finishes=[]
+function finish(name){
+  const material=new T.MeshMatcapMaterial({flatShading:name==='garnet'})
+  finishes.push(loader.loadAsync(caps['./brass-'+name+'.webp']).then(texture=>{
+    texture.colorSpace=T.SRGBColorSpace
+    material.matcap=texture
+  }))
+  return material
+}
+const gold=finish('gold')
+const edge=finish('edge')
+const enamel=finish('enamel')
+const garnet=finish('garnet')
 const add=(parent,shape,material,x=0,y=0,z=0)=>{
   const mesh=new T.Mesh(shape,material)
   mesh.position.set(x,y,z)
@@ -164,12 +164,12 @@ function observatory(scene,invalidate){
   }
 }
 
-export function sculpture(el,id){
+export async function sculpture(el,id){
+  await Promise.all(finishes)
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
   const camera=new T.PerspectiveCamera(34,1,.1,60)
   const scene=new T.Scene()
-  scene.environment=reflections
-  scene.environmentIntensity=1.48
+  scene.add(new T.HemisphereLight(0xffe0fe,0x815479,.82))
   const key=new T.DirectionalLight(0xfff7f7,3.4)
   key.position.set(5,6,3)
   const rim=new T.DirectionalLight(0xd6b1ff,3.2)
@@ -178,6 +178,7 @@ export function sculpture(el,id){
   let active=false,frame=0,last=0,elapsed=0
   const reduce=matchMedia('(prefers-reduced-motion:reduce)')
   const position=id==='award'?trophy(scene):observatory(scene,request)
+  await renderer.compileAsync(scene,camera)
   el.append(renderer.domElement)
   function resize(){
     const w=el.clientWidth,h=el.clientHeight
@@ -185,7 +186,7 @@ export function sculpture(el,id){
     camera.aspect=w/h
     camera.fov=T.MathUtils.radToDeg(2*Math.atan(.309/Math.min(1,camera.aspect*1.08)))
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(850000/(w*h))))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.4,Math.sqrt(640000/(w*h))))
     renderer.setSize(w,h,false)
     request()
   }
@@ -197,7 +198,7 @@ export function sculpture(el,id){
     if(!active)return
     const staticView=reduce.matches
     if(!staticView)request()
-    if(!staticView && now-last<40 && el.progress===el.rendered)return
+    if(!staticView && now-last<48 && el.progress===el.rendered)return
     elapsed+=Math.min(now-last,64)/1000
     last=now
     el.rendered=el.progress
@@ -208,5 +209,11 @@ export function sculpture(el,id){
   new ResizeObserver(resize).observe(el)
   reduce.addEventListener('change',request)
   resize()
+  // Cache the first frame before the aperture reaches the trophy.
+  if(id==='award'){
+    position(0,0,camera)
+    renderer.render(scene,camera)
+    el.classList.add('ready')
+  }
   return {visible(on){active=on;request()}}
 }
