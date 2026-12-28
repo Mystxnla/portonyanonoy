@@ -1,3 +1,43 @@
 node_modules/
 dist/
 .vite/
+
+# Local studies, references and previous site versions
+/concepts/
+/renders/
+/char 3d or 2d ref/
+/festival/
+/specs/
+/UPGRADE_PLAN.md
+/beach.html
+/urban.html
+/beach/*
+!/beach/work/
+/beach/work/stemy-demo.webp
+/studio/*
+!/studio/gallery.js
+/iris/depth.js
+/iris/gate.js
+/iris/salon.js
+/iris/veranda.js
+/iris/iris.png
+
+# Keep only published artwork
+/public/*
+!/public/salon/
+!/public/character-art/
+/public/character-art/*
+!/public/character-art/goldtech-astra-v3.webp
+!/public/character-art/temankampus-evelyn-v8.webp
+/public/salon/*
+!/public/salon/evelyn-desktop.webp
+!/public/salon/iris-binding.webp
+!/public/salon/iris-city.webp
+!/public/salon/iris-hall.webp
+!/public/salon/iris-horizon.webp
+!/public/salon/iris-velvet.webp
+!/public/salon/moon.webp
+!/public/salon/work-room.webp
+.env*
+!.env.example
+*.log

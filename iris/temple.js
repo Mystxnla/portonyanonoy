@@ -199,7 +199,10 @@ export function createTemple(stage){
   pool.rotation.x=-PI/2
 
   let t=0,running=false,disposed=false,ready=false,dirty=true
+  let lastDraw=-1
   function draw(time){
+    if(!dirty && time-lastDraw<1/30-.001)return
+    lastDraw=time
     uniforms.time.value=time
     if(dirty){
       const travel=smoothstep(t,.12,.87)
@@ -252,10 +255,10 @@ export function createTemple(stage){
     halo.scale.setScalar(orb.scale.x*8)
     vista.position.set(0,18,-65)
     vista.scale.set(Math.max(112,aspect*72),39,1)
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(1650000/(w*h))))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(1120000/(w*h))))
     renderer.setSize(w,h,false)
     renderer.getDrawingBufferSize(uniforms.resolution.value)
-    target.setSize(Math.ceil(canvas.width*.55),Math.ceil(canvas.height*.55))
+    target.setSize(Math.ceil(canvas.width*.42),Math.ceil(canvas.height*.42))
     dirty=true
   }
   resize()

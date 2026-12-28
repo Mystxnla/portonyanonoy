@@ -146,7 +146,7 @@ export async function bookCamera(host,cover){
     ratio=width/height
     finalHeight=cover.offsetHeight/height
     finalWidth=cover.offsetWidth/height
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.8,Math.sqrt(1600000/(width*height))))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.8,Math.sqrt(1200000/(width*height))))
     renderer.setSize(width,height,false)
     renderer.getDrawingBufferSize(deskUniforms.frameSize.value)
     const crop=ratio<=1?ratio/1.7768:1

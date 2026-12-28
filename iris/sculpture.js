@@ -185,7 +185,7 @@ export function sculpture(el,id){
     camera.aspect=w/h
     camera.fov=T.MathUtils.radToDeg(2*Math.atan(.309/Math.min(1,camera.aspect*1.08)))
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(1250000/(w*h))))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(850000/(w*h))))
     renderer.setSize(w,h,false)
     request()
   }
@@ -197,7 +197,7 @@ export function sculpture(el,id){
     if(!active)return
     const staticView=reduce.matches
     if(!staticView)request()
-    if(!staticView && now-last<32 && el.progress===el.rendered)return
+    if(!staticView && now-last<40 && el.progress===el.rendered)return
     elapsed+=Math.min(now-last,64)/1000
     last=now
     el.rendered=el.progress
