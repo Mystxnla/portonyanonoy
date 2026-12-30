@@ -1,17 +1,17 @@
 ﻿// Selected screens from the team's milestone 2 prototype, in task order.
 const screens=[
-  ['Beranda','Di Academya Arkavidia 11.0 ITB, tim kami merancang SIMAWA Mobile, konsep aplikasi beasiswa. Aku terlibat dari riset UX hingga desain hi-fi dan prototipe interaktif.','Ringkasan program beasiswa dan daftar tenggat terdekat'],
-  ['Mencari beasiswa','Dari wawancara, kami tahu mahasiswa mencari informasi lewat teman dan media sosial. Kami mengumpulkan program di satu tempat dan menambahkan filter sesuai profil.','Katalog beasiswa dengan filter dan penanda kesesuaian profil'],
-  ['Cek kelayakan','Saat menyusun user journey map bersama Maira, aku memetakan tahap persiapan berkas. Di layar ini, mahasiswa bisa membandingkan syarat dengan profilnya sebelum mengurus dokumen.','Perbandingan semester, IPK, dan status beasiswa dengan syarat program'],
-  ['Menyimpan draf','Seorang responden pernah salah mengunggah format berkas dan kehilangan file. Kami menampilkan status setiap dokumen agar mahasiswa tahu apa yang tersimpan dan apa yang masih kurang.','Empat dari lima dokumen tersimpan, surat penghasilan belum diunggah'],
-  ['Melacak pengajuan','Dalam uji prototipe di Android, empat mahasiswa diminta memeriksa status dan menindaklanjuti permintaan perbaikan. Pengajuan yang perlu tindakan muncul di atas riwayat.','Permintaan perbaikan dengan tenggat dan riwayat pengajuan'],
-  ['Memperbaiki berkas','Di prototipe ini, alasan penolakan dan tenggat muncul di dekat tombol ganti berkas. Mahasiswa cukup mengganti surat yang keliru. Empat dokumen lainnya tetap tersimpan.','Surat penghasilan di luar periode yang diterima dan tombol pilih berkas pengganti']
+  ["Home", "At Academya Arkavidia 11.0 ITB, our team designed SIMAWA Mobile, a scholarship app concept. I worked on UX research, high-fidelity screens and the interactive prototype.", "Scholarship overview and upcoming deadlines"],
+  ["Finding scholarships", "Students told us they relied on friends and social media to find scholarships. We brought programs together and added filters based on student profiles.", "Scholarship listings with filters and profile matches"],
+  ["Checking eligibility", "Maira and I mapped the student journey. I focused on document preparation so students could check eligibility before gathering paperwork.", "Program requirements compared with semester, GPA and scholarship status"],
+  ["Saving a draft", "One student lost a file after uploading the wrong format. We added a status for each document so students could see what was saved and what was missing.", "Four of five documents saved, with proof of income missing"],
+  ["Tracking an application", "We asked four students to check their application status and respond to revision requests in our Android prototype. Applications needing attention appear above the history.", "Revision request, deadline and application history"],
+  ["Replacing a document", "We placed the rejection reason and deadline next to the upload button. Students can replace the incorrect letter and keep the other four documents.", "Proof of income outside the accepted period and an option to replace it"]
 ]
 
 export function simawaPrint(src){
   const images=[2,1,5].map(i=>`<img src="${src('simawa-'+i)}" loading="lazy" decoding="async" alt="" width="720" height="1560">`)
   return `<span class="phone-spread" aria-hidden="true">${images.join('')}</span>
-    <span>Jelajahi ${screens.length} layar ↗</span>`
+    <span>Explore ${screens.length} screens ↗</span>`
 }
 
 export function setupSimawa(dialog,src,setZoom){
@@ -24,7 +24,7 @@ export function setupSimawa(dialog,src,setZoom){
     const [title,text,alt]=screens[current]
     image.src=src('simawa-'+(current+1))
     image.alt=alt
-    notes.querySelector('small').textContent='SIMAWA　 /　0'+(current+1)+'　dari　0'+screens.length
+    notes.querySelector('small').textContent='SIMAWA　 /　0'+(current+1)+'　of　0'+screens.length
     notes.querySelector('h3').textContent=title
     notes.querySelector('p').textContent=text
     setZoom(false)

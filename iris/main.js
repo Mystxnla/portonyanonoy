@@ -29,14 +29,13 @@ const roomVisibility=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('in-view',entry.isIntersecting)
 },{threshold:.25})
 roomVisibility.observe(workroom)
-roomVisibility.observe(document.querySelector('.study'))
 const dialog=document.querySelector('dialog')
 const screenshot=dialog.querySelector('img')
 const zoom=dialog.querySelector('.zoom')
 function setZoom(on){
  dialog.classList.toggle('enlarged',on)
  zoom.setAttribute('aria-pressed',String(on))
- zoom.textContent=on?'Sesuaikan':'Perbesar'
+ zoom.textContent=on?'Fit to screen':'Zoom in'
  dialog.querySelector('.viewport').scrollTo(0,0)
 }
 zoom.onclick=()=>setZoom(!dialog.classList.contains('enlarged'))
@@ -60,32 +59,32 @@ function openPreview(title,id,url){
    setCase(isSimawa)
    if(!isSimawa){
      screenshot.src=src(id)
-     screenshot.alt='Tampilan web '+title
+     screenshot.alt='Website preview '+title
    }
    dialog.showModal()
    setZoom(false)
  }
 const certificates=[
- ['dimas-ti-amli-2026','DIMAS-TI AMLI 2026','Best Accessibility Design ? STEMY'],
- ['cert-cisco','Cisco Networking Academy','Industrial Networking Essentials ? UNNES, 2026'],
- ['cert-iconlab','ICONLAB 2026','Peserta workshop AI Engineering and Technopreneur 5.0'],
- ['cert-interface','Interface 2026','Panitia ? HIMA ILKOM UNNES'],
- ['cert-pkmmpd','PKMMPD 2025','Peserta ? System Ready: Run as One'],
- ['cert-css-28','CSS 2025 ? 008.28','Panitia ? Computer Science Sport & Art Competition'],
- ['cert-css-16','CSS 2025 ? 008.16','Panitia ? Computer Science Sport & Art Competition']
+ ['dimas-ti-amli-2026','DIMAS-TI AMLI 2026','Best Accessibility Design · STEMY'],
+ ['cert-cisco','Cisco Networking Academy','Industrial Networking Essentials · UNNES, 2026'],
+ ['cert-iconlab','ICONLAB 2026','Workshop participant in AI Engineering and Technopreneur 5.0'],
+ ['cert-interface','Interface 2026','Organizer · HIMA ILKOM UNNES'],
+ ['cert-pkmmpd','PKMMPD 2025','Participant · System Ready: Run as One'],
+ ['cert-css-28','CSS 2025 · 008.28','Organizer · Computer Science Sport & Art Competition'],
+ ['cert-css-16','CSS 2025 · 008.16','Organizer · Computer Science Sport & Art Competition']
 ]
 const gallery=dialog.querySelector('.cert-nav')
 const picker=gallery.querySelector('select')
 const trigger=document.querySelector('.certificate')
-trigger.append('Lihat '+certificates.length+' sertifikat ?')
-certificates.forEach(([,name],index)=>picker.add(new Option((index+1)+' / '+certificates.length+'?'+name,index)))
+trigger.append('View '+certificates.length+' certificates ↗')
+certificates.forEach(([,name],index)=>picker.add(new Option((index+1)+' / '+certificates.length+' · '+name,index)))
 function showCertificate(index){
   picker.selectedIndex=(index+certificates.length)%certificates.length
   const [id,name,role]=certificates[picker.selectedIndex]
   dialog.querySelector('strong').textContent=name
   gallery.querySelector('p').textContent=role
   screenshot.src=src(id)
-  screenshot.alt='Sertifikat Noya Dzakwan Rahman ? '+name+' ? '+role
+  screenshot.alt='Certificate for Noya Dzakwan Rahman · '+name+' · '+role
   setZoom(false)
 }
 trigger.onclick=()=>{
@@ -122,15 +121,15 @@ projects.forEach(([title,id,type,description,stack,repo,url],i)=>{
     <p>${description}</p>
     <small>${stack}</small>
     <div class="links">
-    ${url?'<a href="'+url+'">'+(isSimawa?'Buka Figma':'Live site')+' ↗</a>':''}
+    ${url?'<a href="'+url+'">'+(isSimawa?'Open Figma':'Live site')+' ↗</a>':''}
     ${repo?'<a href="https://github.com/Mystxnla/'+repo+'">GitHub ↗</a>':''}
-    ${i===0?'<a href="#process">Studi kasus ↓</a>':''}</div>
+    ${i===0?'<a href="#process">Case study ↓</a>':''}</div>
    </div>
    <div class="print">
     <div class="flourish" aria-hidden="true"></div>
-    <button class="project-preview" aria-label="${isSimawa?'Jelajahi layar':'Perbesar tampilan web'} ${title}" aria-haspopup="dialog">
-     ${isSimawa?simawaPrint(src):`<img src="${src(id)}" alt="Tampilan web ${title}" loading="lazy" decoding="async" width="1280" height="800">
-     <span>Perbesar ↗</span>`}
+    <button class="project-preview" aria-label="${isSimawa?'Explore screens':'Enlarge website preview'} ${title}" aria-haspopup="dialog">
+     ${isSimawa?simawaPrint(src):`<img src="${src(id)}" alt="Website preview ${title}" loading="lazy" decoding="async" width="1280" height="800">
+     <span>Zoom in ↗</span>`}
     </button>
     <div class="folio" aria-hidden="true">—　${["I","II","III","IV","V","VI"][i]}　—</div>
    </div>`

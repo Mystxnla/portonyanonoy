@@ -5,6 +5,7 @@ dist/
 # Local studies, references and previous site versions
 /concepts/
 /renders/
+/Evelyn_MMD/
 /char 3d or 2d ref/
 /festival/
 /specs/
@@ -28,14 +29,15 @@ dist/
 !/public/character-art/
 /public/character-art/*
 !/public/character-art/goldtech-astra-v3.webp
-!/public/character-art/temankampus-evelyn-v8.webp
 /public/salon/*
 !/public/salon/evelyn-desktop.webp
+!/public/salon/iris-counter.mp4
+!/public/salon/after-hours.mp4
+!/public/salon/iris-nocturne.webp
+!/public/salon/iris-rooftops.webp
 !/public/salon/iris-binding.webp
-!/public/salon/iris-city.webp
 !/public/salon/iris-hall.webp
 !/public/salon/iris-horizon.webp
-!/public/salon/iris-velvet.webp
 !/public/salon/moon.webp
 !/public/salon/work-room.webp
 .env*
@@ -47,3 +49,5 @@ playwright-report/
 !/public/robots.txt
 /beach/work/goldtech.webp
 /beach/work/lumina.webp
+
+/animasi skott/

@@ -84,7 +84,7 @@ export function workSequence(){
     const backwards=index<target
     target=index
     cue.hidden=index<0 || index>=pages.length
-    cue.textContent=index===last?'Gulir ke proses desain ↓':'Gulir untuk membalik halaman ↓'
+    cue.textContent=index===last?'Scroll to design process ↓':'Scroll to turn the page ↓'
     pages.forEach(({el},i)=>{el.inert=i!==index})
     if(immediate){
       cursor.page=index

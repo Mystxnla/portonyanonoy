@@ -1,4 +1,4 @@
-﻿import gsap from 'gsap'
+import gsap from 'gsap'
 import * as T from 'three'
 
 const {PI,sin,cos}=Math
@@ -52,7 +52,7 @@ const waterFragment=`
 
 // NASA Scientific Visualization Studio, CGI Moon Kit, LROC color map.
 // https://science.nasa.gov/svs/cgi-moon-kit/
-const moonVertex=`
+export const moonVertex=`
  varying vec2 st;
  varying vec3 norm;
  void main(){
@@ -60,7 +60,7 @@ const moonVertex=`
    norm=normalMatrix*normal;
    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
  }`
-const moonFragment=`
+export const moonFragment=`
  varying vec2 st;
  varying vec3 norm;
  uniform sampler2D lunar;
@@ -76,7 +76,7 @@ const moonFragment=`
    #include <colorspace_fragment>
  }`
 
-function haloTexture(){
+export function haloTexture(){
   const c=document.createElement('canvas')
   c.width=c.height=256
   const ctx=c.getContext('2d')
@@ -89,7 +89,7 @@ function haloTexture(){
 
 // Carve the flutes into the surface. Bands and carved moldings share a single
 // axis so the capitals and bases stay concentric at narrow aspect ratios.
-function profile(points,fluted=false){
+export function profile(points,fluted=false){
   const segments=fluted?128:48
   const geo=new T.LatheGeometry(points.map(([x,y])=>new T.Vector2(x,y)),segments)
   if(fluted){
@@ -103,7 +103,7 @@ function profile(points,fluted=false){
   }
   return geo
 }
-function marble(){
+export function marble(){
   const m=new T.MeshPhongMaterial({color:0xb9a6ac,specular:0x755e54,shininess:23})
   m.onBeforeCompile=s=>{
     s.vertexShader='varying vec3 stoneP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstoneP=position;')

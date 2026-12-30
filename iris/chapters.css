@@ -6,7 +6,7 @@
 .moving #award{height:220svh;background:transparent}
 .moving #process{height:650svh}
 .moving #skills{height:370svh}
-.moving #hours{height:295svh}
+.moving #hours{height:370svh}
 .night h2:not(.rubric),.night h3{font-style:italic}
 .night .rubric,.memories small{display:block;color:var(--accent);font:500 clamp(12px,.95vw,18px)/1.45 "Space Grotesk Variable",sans-serif;letter-spacing:.21em;text-transform:uppercase}
 .rubric::before{content:'✦';margin-right:1em}
@@ -53,7 +53,7 @@
 #process .drafting .rubric{color:#70517e}
 .frontispiece,.drafting{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:6vw;padding:7vw;min-height:100svh}
 .frontispiece{position:relative}
-.frontispiece h2,.night-note h2,#skills h2{font-size:min(9vw,15svh);line-height:.91;margin-top:.18em}
+.frontispiece h2,#skills h2{font-size:min(9vw,15svh);line-height:.91;margin-top:.18em}
 .drafting{grid-template-columns:31% 1fr;gap:4vw}
 .moving .drafting{position:absolute;inset:0}
 .steps h3{font-size:min(5.7vw,10svh);margin-top:3svh}
@@ -75,7 +75,6 @@
 #skills h2{margin-bottom:.29em}
 .crafts li:last-child{border-bottom:none}
 .crafts button{cursor:zoom-in}
-.study{display:flex;align-items:center;padding:6.5vw;background:#181129}
 .still{width:max(100vw,177.68svh);aspect-ratio:1672/941;position:absolute;left:91%;top:70%;translate:-91% -70%;transform-origin:78% 63%;z-index:-1}
 .still img{height:100%;filter:url(#lilac-nocturne)}
 .still:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(122deg,#27184266,transparent 57%,#42327633);mix-blend-mode:color}
@@ -85,9 +84,6 @@
 .dim .still::after,.dim .starfield{opacity:1}
 .dim .still img{filter:url(#lilac-nocturne) brightness(.65) saturate(.64)}
 .dim .lamplight,.dim .steam{opacity:0}
-.night-note{position:relative;width:32vw;z-index:1;text-shadow:0 2px 14px #130b21}
-.night-note h2{font-size:min(8.3vw,14svh)}
-.night-note p{max-width:32ch}
 .lamp-toggle,.lampshade{cursor:pointer}
 .lampshade,.gold-piece{position:absolute;z-index:1;left:91%;top:24%;width:15%;height:29%;translate:-50% -50%;border-radius:50%;overflow:visible}
 .lampshade:hover{box-shadow:0 0 55px #d1b6f063}
@@ -108,10 +104,10 @@
  .architecture,.observatory-stage .architecture{height:56svh;scale:1;transform-origin:50% 50%;background-position:88% center;mask-image:linear-gradient(#000 74%,transparent 100%)}
  .scene .sculpture{width:100%;height:48svh;left:50%;top:1svh}
  .skill-copy,.inscription{width:100%;position:relative}
- .inscription h2,#skills h2,.frontispiece h2,.night-note h2{font-size:min(13vw,8svh)}
+ .inscription h2,#skills h2,.frontispiece h2{font-size:min(13vw,8svh)}
  .inscription h2 br{display:none}
  .inscription p,.night p{font-size:clamp(14px,2svh,18px);margin:1em 0}
- .hall,.observatory-stage,.night-note{font-size:clamp(14px,2.1svh,18px)}
+ .hall,.observatory-stage{font-size:clamp(14px,2.1svh,18px)}
  .crafts li{padding-block:2.4svh}
  .crafts h3{font-size:min(8vw,5svh)}
  .frontispiece,.drafting{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:5svh}
@@ -120,17 +116,12 @@
  .steps h3{font-size:min(13vw,8svh)}
  .drawing{grid-row:1}
  .snippet{font-size:min(2.5vw,1.66svh);line-height:1.33}
- .study{display:flex;align-items:flex-end;padding:0 7vw 7svh}
  .still{width:max(126vw,109svh);top:auto;bottom:0;translate:-96% 0;left:96%;mask-image:linear-gradient(transparent,#000 15%)}
- .night-note{width:100%;text-shadow:0 2px 12px #100915}
- .night-note h2 br{display:none}
 
- .night-note p{max-width:31ch}
 }
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
 
  .workroom:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#13091dee,transparent 75%);pointer-events:none}
- .night-note{width:34vw}
 }
 @media(max-height:560px) and (orientation:landscape){
  .scene{font-size:14px}
@@ -151,7 +142,6 @@
  .sky-track{clip-path:none}
  .frontispiece{min-height:auto;padding-block:10svh}
  .drafting{min-height:auto}
- .study{min-height:100svh}
  .skill-copy{padding-block:3em}
  .sculpture{height:100svh;top:50%;translate:-50% -50%}
  @media(max-aspect-ratio:1/1){.sculpture{translate:-50% 0}.skill-copy{padding-block:1em}}
@@ -177,7 +167,6 @@
 }
 @media(max-aspect-ratio:1/1){
  .still{z-index:0}
- .night-note p{max-width:39ch}
  .room-caption{width:86%}
 }
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/4){
@@ -188,22 +177,13 @@
 @media(max-height:550px) and (orientation:landscape){
  .chapter-title{font-size:13svh}
  .room-caption a,.room-caption button{margin-top:.5em}
- .night-note h2{font-size:12svh}
 }
 
-@media(min-aspect-ratio:1/1){
- .night-note p{max-width:30ch}
-}
-@media(max-aspect-ratio:1/1) and (max-height:650px){
- .study{padding-bottom:4svh}
- .night-note p{line-height:1.4;margin:.7em 0}
-}
 .night .rubric,.memories small{font-size:clamp(12px,1vw,18px)}
 /* Delay large background requests until their chapter approaches the viewport. */
 #journey:not(.nearby) .hills,
 :is(#award,#skills):not(.nearby) .architecture,
-#work:not(.nearby) :is(.desk,.desk-stage,.desk-decor,.cover,.back-cover),
-#hours:not(.nearby) :is(.salon-window,.velvet){background-image:none}
+#work:not(.nearby) :is(.desk,.desk-stage,.desk-decor,.cover,.back-cover){background-image:none}
 
 /* Dawn beyond the ridge. The road stays clear of the reading column. */
 .sky-track{padding:13svh 5vw 5svh;clip-path:none}

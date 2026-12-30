@@ -1,6 +1,6 @@
 import {setupLab} from './lab.js'
 import {hallOpening} from './gate-motion.js'
-import { prepareInterlude, interlude } from './interlude.js'
+import { prepareInterlude } from './interlude.js'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -69,7 +69,7 @@ export function prepareChapters(src){
   lamp.onclick=toggle.onclick=()=>{
     const dim=one('.workroom').classList.toggle('dim')
     lamp.setAttribute('aria-pressed',String(!dim))
-    toggle.textContent=dim?'Nyalakan lampu':'Redupkan lampu'
+    toggle.textContent=dim?'Turn on the lights':'Dim the lights'
   }
   // Seeded points stay in place when the browser resizes.
   let seed=359
@@ -173,13 +173,16 @@ function process(){
 export function chapterMotion(){
   memories()
   process()
+  const cafe=one('.study')
+  const updateCafe=self=>{cafe.cameraProgress=self.progress}
+  ScrollTrigger.create({trigger:'#hours',start:'top top',end:'bottom bottom',
+    onUpdate:updateCafe,onRefresh:updateCafe})
   const skills=sequence('#skills')
   captions(skills,'.crafts li',0)
   skills.to('.observatory-stage .starfield',{rotation:12,scale:1.24,duration:2.5},0)
   gsap.timeline({scrollTrigger:{trigger:'#skills',start:'top bottom',end:'top top',scrub:true}})
     .from('.observatory-stage .sculpture',{scale:.48,yPercent:18,rotation:-28,duration:1},0)
     .from('.skill-copy',{opacity:0,y:56,duration:.54},.28)
-  interlude()
   all('.sculpture').forEach(el=>{
     const update=self=>{el.progress=self.progress}
     ScrollTrigger.create({trigger:el.closest('section'),start:'top top',end:'bottom bottom',

@@ -1,7 +1,7 @@
 ﻿.crafts li::before{display:none}
 .skill-index{position:absolute;left:0;font:500 15px/2 "Space Grotesk Variable",sans-serif;color:#ffdda9}
 .crafts li{padding-left:max(48px,4vw)}
-.moving .crafts::after{content:"↓  Gulir untuk lanjut";color:#efd6fc;font-size:14px}
+.moving .crafts::after{content:"↓  Scroll to continue";color:#efd6fc;font-size:14px}
 .simulation,.lab{display:none}
 #process:is([data-step="2"],:not([data-step])) :is(.lab,.simulation){display:block}
 #process:is([data-step="2"],:not([data-step])) :is(.finished,figcaption){display:none}
@@ -11,7 +11,7 @@
   font:500 2.85cqw/1.38 Arial,sans-serif;--heading:"Space Grotesk Variable",sans-serif
 }
 .simulation[data-type="Formal"]{--heading:Georgia,serif;font-family:"Times New Roman",serif}
-.simulation[data-type="Ramah"]{--heading:"Trebuchet MS",sans-serif;font-family:"Space Grotesk Variable",sans-serif}
+.simulation[data-type="Friendly"]{--heading:"Trebuchet MS",sans-serif;font-family:"Space Grotesk Variable",sans-serif}
 .sample-nav{display:flex;align-items:center;justify-content:space-between;padding-bottom:2cqw;border-bottom:1px solid currentColor;font:bold 3cqw var(--heading)}
 .sample-nav span{font-size:2.5cqw}
 .simulation svg{position:absolute;width:42%;right:2%;top:19%}

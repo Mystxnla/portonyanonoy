@@ -1,6 +1,6 @@
 import { chapterMotion } from './chapters.js'
 import { workSequence, projectPosition } from './album.js'
-﻿import Lenis from 'lenis'
+import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'

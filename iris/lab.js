@@ -28,14 +28,14 @@ export function setupLab(){
     preview.style.setProperty('--btn',action>.179?'black':'white')
     compare.disabled=lab.elements.type.value==='Modern' && colors.every(c=>c.value===c.defaultValue)
     compare.setAttribute('aria-pressed',String(comparing))
-    compare.textContent=comparing?'Kembali ke pilihanmu':'Lihat desain awal'
+    compare.textContent=comparing?'Back to your design':'View original'
     const ratio=contrast(paper,text)
     const warnings=[]
-    if(ratio<4.5)warnings.push('teks')
-    if(contrast(paper,action)<3)warnings.push('tombol')
+    if(ratio<4.5)warnings.push('text')
+    if(contrast(paper,action)<3)warnings.push('button')
     if(contrast(paper,values['accent-ui'])<3)warnings.push('planet')
-    const note=warnings.length?'Naikkan kontras '+warnings.join(', ')+'.':'Kontras cukup.'
-    output.textContent=(comparing?'Desain awal · ':'')+type+' · Teks '+ratio.toFixed(1)+':1 · '+note
+    const note=warnings.length?'Increase contrast for '+warnings.join(', ')+'.':'Contrast is sufficient.'
+    output.textContent=(comparing?'Original · ':'')+type+' · Text '+ratio.toFixed(1)+':1 · '+note
   }
   for(const picker of colors){
     const hex=picker.nextElementSibling
@@ -47,7 +47,7 @@ export function setupLab(){
     hex.oninput=()=>{
       if(!/^#?[a-f0-9]{6}$/i.test(hex.value)){
         hex.setAttribute('aria-invalid','true')
-        output.textContent='Gunakan enam digit HEX, misalnya #ab72ff.'
+        output.textContent='Enter six HEX digits, e.g. #ab72ff.'
         return
       }
       hex.removeAttribute('aria-invalid')
